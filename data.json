@@ -1,10 +1,10 @@
 {
- "updated_at": "2026-11-29 12:54",
+ "updated_at": "2026-11-29 15:24",
  "since": "2026-11-22",
  "api": "https://iridan-watch-api.dstorage-dev.workers.dev",
- "videos_tracked": 1852,
- "comments_collected": 68006,
- "comments_checked": 68006,
+ "videos_tracked": 1880,
+ "comments_collected": 68034,
+ "comments_checked": 68034,
  "videos_flagged": [
   {
    "video_id": "369o0DFSvgo",
@@ -927,7 +927,7 @@
  "themes_7d": [
   {
    "theme": "팬덤 비하",
-   "count": 193,
+   "count": 192,
    "indirect": 103
   },
   {
@@ -952,8 +952,8 @@
   },
   {
    "theme": "노래 실력 부족",
-   "count": 75,
-   "indirect": 36
+   "count": 74,
+   "indirect": 35
   },
   {
    "theme": "활동 방식 조롱",
@@ -5208,46 +5208,6 @@
    "video": "[리센느]PUBG 관계자분들 여기에요! 리센느가 요즘 푹 빠진 게임",
    "channel": "아이돌zip",
    "link": "https://www.youtube.com/watch?v=WK_qNE2Imfw&lc=UgzMjV9YQ8kmLTJDFul4AaABAg"
-  },
-  {
-   "id": "Ugx80ubtDEYF0fQiTsd4AaABAg.AdeC3KTI_KLAdeHOmBxn79",
-   "vid": "WK_qNE2Imfw",
-   "deleted": true,
-   "posted": "2026-11-26 09:03",
-   "found": "2026-11-26 12:17",
-   "confidence": "확실",
-   "severity": 2,
-   "kind": "직접 비하",
-   "category": "팬덤비하",
-   "target": "팬덤",
-   "theme": "팬덤 비하",
-   "artist": "리센느",
-   "implied": "리센느 팬덤은 최악이고 그룹은 브랜드를 갈아타는 아이돌 패턴이다",
-   "reason": "'최악의 팬덤'이라며 팬을 조롱하고, 그룹을 브랜드 갈아타는 아이돌로 깎아내린다.",
-   "text": "@(계정) ㅋㅋ 최악의팬덤 답다 지금 저 발언자체가 서든에서 배그로 갈아탄다는건데ㅋㅋ 이게 삼성에서 애플바로갈아탄 아이돌 패턴인건 인지가안되나보네ㅋㅋㅋ",
-   "video": "[리센느]PUBG 관계자분들 여기에요! 리센느가 요즘 푹 빠진 게임",
-   "channel": "아이돌zip",
-   "link": "https://www.youtube.com/watch?v=WK_qNE2Imfw&lc=Ugx80ubtDEYF0fQiTsd4AaABAg.AdeC3KTI_KLAdeHOmBxn79"
-  },
-  {
-   "id": "UgweT5IdU1W5PvyXz6d4AaABAg.AdeFciqWaVWAdeGsMprvwG",
-   "vid": "WK_qNE2Imfw",
-   "deleted": true,
-   "posted": "2026-11-26 08:59",
-   "found": "2026-11-26 12:17",
-   "confidence": "확실",
-   "severity": 2,
-   "kind": "직접 비하",
-   "category": "팬덤비하",
-   "target": "팬덤",
-   "theme": "팬덤 비하",
-   "artist": "리센느",
-   "implied": "리센느 팬덤은 아무것도 모르는 최악의 팬덤이다",
-   "reason": "'개빡대가리', '최악의 팬덤'이라며 팬덤을 직접 욕한다.",
-   "text": "삼성당해버린건데 여기 개빡대가리들은 아무것도 못느끼나봄ㅋㅋㅋ 아직도 서든어택에서 리센느 스킨팔고 있는데 펍지 일해너ㅇㅈㄹ 광고내놔 ㅇㅈㄹ ㅋㅋㅋ 진짜 최악의팬덤은 맞는듯ㅋㄱㅋ",
-   "video": "[리센느]PUBG 관계자분들 여기에요! 리센느가 요즘 푹 빠진 게임",
-   "channel": "아이돌zip",
-   "link": "https://www.youtube.com/watch?v=WK_qNE2Imfw&lc=UgweT5IdU1W5PvyXz6d4AaABAg.AdeFciqWaVWAdeGsMprvwG"
   },
   {
    "id": "Ugy-MNWUB6_FhKSy3PF4AaABAg.Ad0LSWdwqzWAdeFsRdBhW8",
@@ -15768,26 +15728,6 @@
    "video": "PPL 천재 리센느",
    "channel": "꾸센느",
    "link": "https://www.youtube.com/watch?v=zjK8gFxuHyI&lc=Ugy4smE-x8ZrttCTbBJ4AaABAg"
-  },
-  {
-   "id": "Ugxbazv72RqBCS1HC354AaABAg.Adbz31SIM17AdeEgUx28sY",
-   "vid": "9pmi_koNVlA",
-   "deleted": true,
-   "posted": "2026-11-26 08:40",
-   "found": "2026-11-26 08:42",
-   "confidence": "의심",
-   "severity": 2,
-   "kind": "직접 비하",
-   "category": "허위사실/루머",
-   "target": "그룹 전체",
-   "theme": "회사 비하 루머",
-   "artist": "리센느",
-   "implied": "리센느는 57억 적자로 오랫동안 정산을 못 받을 것이다",
-   "reason": "근거 없는 구체적 적자 수치와 정산 시점을 사실처럼 전달해 그룹 이미지를 깎는다.",
-   "text": "57억 적자에 지금도 회사 계좌에서 하루에 2천만원이 빠져나가고 있어서 계속 탑급 위치를 지켜야 빠르면 27년 또는 28년 말에 첫정산이 될거라고 보더라구요",
-   "video": "원이가 정산일을 목놓아 기다리는 이유",
-   "channel": "예뿡거",
-   "link": "https://www.youtube.com/watch?v=9pmi_koNVlA&lc=Ugxbazv72RqBCS1HC354AaABAg.Adbz31SIM17AdeEgUx28sY"
   },
   {
    "id": "UgygCDnEIgkqorJuZO14AaABAg",
@@ -30470,26 +30410,6 @@
    "link": "https://www.youtube.com/watch?v=Wtxd4IUS1C0&lc=UgySFpzKOMVF3mTa7-t4AaABAg"
   },
   {
-   "id": "UgwE54RqyKUM0vDCHiV4AaABAg",
-   "vid": "zWNaCK2UIoQ",
-   "deleted": true,
-   "posted": "2026-11-26 11:52",
-   "found": "2026-11-26 12:17",
-   "confidence": "의심",
-   "severity": 1,
-   "kind": "돌려까기",
-   "category": "돌려까기",
-   "target": "그룹 전체",
-   "theme": "라이브 논란",
-   "artist": "리센느",
-   "implied": "리센느 때문에 아이돌에 대한 기대치가 무너졌다",
-   "reason": "출처를 흐린 말투로 리센느가 아이돌 이미지를 깎았다는 인상을 주는 비꼼일 수 있으나 칭찬일 가능성도 있어 확인이 필요함.",
-   "text": "누가 한 말인지 내가 한 말인지는 모르겠는데  아이돌 이미지와 아이돌에 대한 팬들의 기대 이미지는 리센느 전과 후로 나뉠거다",
-   "video": "리센느(RESCENE) 한소절 'With(위드)+Magic(매직)' 헥스: 마녀왕국 스페셜 무대인사 풀버전 [8층 15관 19시 55분 마지막 시간 회차] 261125",
-   "channel": "Rock Music",
-   "link": "https://www.youtube.com/watch?v=zWNaCK2UIoQ&lc=UgwE54RqyKUM0vDCHiV4AaABAg"
-  },
-  {
    "id": "UgxFTBicsAnIItHJgal4AaABAg.AddCSRgger8Ade_PeGVQFC",
    "vid": "xym55bsQ_80",
    "deleted": false,
@@ -30548,26 +30468,6 @@
    "video": "[리센느]PUBG 관계자분들 여기에요! 리센느가 요즘 푹 빠진 게임",
    "channel": "아이돌zip",
    "link": "https://www.youtube.com/watch?v=WK_qNE2Imfw&lc=UgwTZRwE8KTDBdSfZA14AaABAg.Ade2nuvIeGQAdeZVyMfE9t"
-  },
-  {
-   "id": "Ugz9Fc52OLd4CcZ40T94AaABAg",
-   "vid": "WK_qNE2Imfw",
-   "deleted": true,
-   "posted": "2026-11-26 11:36",
-   "found": "2026-11-26 12:17",
-   "confidence": "의심",
-   "severity": 1,
-   "kind": "돌려까기",
-   "category": "인신공격/조롱",
-   "target": "그룹 전체",
-   "theme": "활동 방식 조롱",
-   "artist": "리센느",
-   "implied": "리센느가 PUBG 광고를 따내려고 일부러 말한 게 티 난다",
-   "reason": "멤버 발언을 광고를 노린 속셈으로 비꼬아 그룹의 활동 방식을 조롱한다.",
-   "text": "배그 노리고 말한거 먼가 티나는데...",
-   "video": "[리센느]PUBG 관계자분들 여기에요! 리센느가 요즘 푹 빠진 게임",
-   "channel": "아이돌zip",
-   "link": "https://www.youtube.com/watch?v=WK_qNE2Imfw&lc=Ugz9Fc52OLd4CcZ40T94AaABAg"
   },
   {
    "id": "Ugy1pck0puzafVKzpL94AaABAg.AdeXm7r8qG5AdeYKFnJZgE",
@@ -30950,26 +30850,6 @@
    "link": "https://www.youtube.com/watch?v=eNkFPBrG6js&lc=UgxQQNaXpDMEE-Mn6hN4AaABAg.AdcFOcY43VrAdeIDc3fqzH"
   },
   {
-   "id": "Ugxe1hbQdswYyjfx7Td4AaABAg.Ade209YkGKLAdeHGNXxmd-",
-   "vid": "WK_qNE2Imfw",
-   "deleted": true,
-   "posted": "2026-11-26 09:02",
-   "found": "2026-11-26 12:17",
-   "confidence": "의심",
-   "severity": 1,
-   "kind": "돌려까기",
-   "category": "인신공격/조롱",
-   "target": "그룹 전체",
-   "theme": "활동 방식 조롱",
-   "artist": "리센느",
-   "implied": "리센느가 광고를 노리고 브랜드를 갈아타며 말한다",
-   "reason": "부모 댓글의 '광고 노리는 말투' 프레임에 맞장구쳐 브랜드를 갈아타는 아이돌이라고 조롱한다.",
-   "text": "삼성단물빨고 애플해버리기",
-   "video": "[리센느]PUBG 관계자분들 여기에요! 리센느가 요즘 푹 빠진 게임",
-   "channel": "아이돌zip",
-   "link": "https://www.youtube.com/watch?v=WK_qNE2Imfw&lc=Ugxe1hbQdswYyjfx7Td4AaABAg.Ade209YkGKLAdeHGNXxmd-"
-  },
-  {
    "id": "UgwUq8cpFp_EMsK-ff94AaABAg",
    "vid": "y4Em3wRTerg",
    "deleted": false,
@@ -31150,26 +31030,6 @@
    "link": "https://www.youtube.com/watch?v=df8AIzvGGgk&lc=Ugw3uF2ydVzs9C31PDJ4AaABAg"
   },
   {
-   "id": "Ugx80ubtDEYF0fQiTsd4AaABAg",
-   "vid": "WK_qNE2Imfw",
-   "deleted": true,
-   "posted": "2026-11-26 08:17",
-   "found": "2026-11-26 08:42",
-   "confidence": "의심",
-   "severity": 1,
-   "kind": "돌려까기",
-   "category": "돌려까기",
-   "target": "그룹 전체",
-   "theme": "태도 비하",
-   "artist": "리센느",
-   "implied": "리센느는 아직 자기 위치를 모르고 발언에 조심성이 없다",
-   "reason": "1군 아이돌과 비교하며 위치를 모른다고 깎아내리는 면이 있어 사람 확인이 필요하다.",
-   "text": "아 근데 이제는 발언에 스스로 조심해야함. \n아니면 본인들 위치를 아직 모른다거나 하는거 같은데 타 아이돌들 소위 1군급들은 브랜드 언급에 상당히 자제하려는 모습을 보임.",
-   "video": "[리센느]PUBG 관계자분들 여기에요! 리센느가 요즘 푹 빠진 게임",
-   "channel": "아이돌zip",
-   "link": "https://www.youtube.com/watch?v=WK_qNE2Imfw&lc=Ugx80ubtDEYF0fQiTsd4AaABAg"
-  },
-  {
    "id": "UgyvkWUaEkaR5wGIfAl4AaABAg",
    "vid": "Rh9y7XlN3FM",
    "deleted": false,
@@ -31268,26 +31128,6 @@
    "video": "댓글이 한 사람에게 쏠렸다는 리센느 블랙 드레스 챌린지",
    "channel": "또센느",
    "link": "https://www.youtube.com/watch?v=j2de-EmSymM&lc=Ugysig2OXouUyp934Up4AaABAg"
-  },
-  {
-   "id": "UgymevUqVlHwqoQtZh54AaABAg",
-   "vid": "WK_qNE2Imfw",
-   "deleted": true,
-   "posted": "2026-11-26 07:07",
-   "found": "2026-11-26 08:42",
-   "confidence": "의심",
-   "severity": 1,
-   "kind": "돌려까기",
-   "category": "돌려까기",
-   "target": "그룹 전체",
-   "theme": "활동 방식 조롱",
-   "artist": "리센느",
-   "implied": "광고만 하지 말고 솔직하지 못한 방송 태도를 고쳐라",
-   "reason": "'광고도 좋지만'이라는 서두로 리센느가 광고 방송에서 솔직하지 않다는 인상을 줌(사람 확인 필요).",
-   "text": "광고도좋지만 솔직하게방송해라",
-   "video": "[리센느]PUBG 관계자분들 여기에요! 리센느가 요즘 푹 빠진 게임",
-   "channel": "아이돌zip",
-   "link": "https://www.youtube.com/watch?v=WK_qNE2Imfw&lc=UgymevUqVlHwqoQtZh54AaABAg"
   },
   {
    "id": "Ugzud6U5Cyj_LFjH8GF4AaABAg",
