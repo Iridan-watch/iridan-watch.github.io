@@ -1,8 +1,8 @@
 {
- "updated_at": "2026-11-29 12:17",
+ "updated_at": "2026-11-29 12:54",
  "since": "2026-11-22",
  "api": "https://iridan-watch-api.dstorage-dev.workers.dev",
- "videos_tracked": 1836,
+ "videos_tracked": 1852,
  "comments_collected": 68006,
  "comments_checked": 68006,
  "videos_flagged": [
@@ -5350,26 +5350,6 @@
    "link": "https://www.youtube.com/watch?v=eNkFPBrG6js&lc=UgwdAN2_U3nyx7IGc1Z4AaABAg"
   },
   {
-   "id": "UgzAQEkjKIFrC3CfHOJ4AaABAg",
-   "vid": "xym55bsQ_80",
-   "deleted": true,
-   "posted": "2026-11-26 06:59",
-   "found": "2026-11-26 08:42",
-   "confidence": "확실",
-   "severity": 2,
-   "kind": "직접 비하",
-   "category": "실력비하",
-   "target": "멤버",
-   "theme": "원이 춤 실력",
-   "artist": "원이",
-   "implied": "원이는 춤을 못 춘다",
-   "reason": "원이의 춤 실력을 조롱하며 단정적으로 비하.",
-   "text": "원이는 춤 진짜 못추긴 하네 ㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋ",
-   "video": "메이, 원이의 'SUN KISS' 챌린지 #RESCENE #리센느",
-   "channel": "쩔지",
-   "link": "https://www.youtube.com/watch?v=xym55bsQ_80&lc=UgzAQEkjKIFrC3CfHOJ4AaABAg"
-  },
-  {
    "id": "UgwMyvCcw_u7Uo-cs9d4AaABAg",
    "vid": "df8AIzvGGgk",
    "deleted": false,
@@ -5488,26 +5468,6 @@
    "video": "눈물의 MAMA 무대 비하인드 이야기가 이렇게 웃겼다고? #리센느 #RESCENE",
    "channel": "쩔지",
    "link": "https://www.youtube.com/watch?v=U_VSoVhazgQ&lc=UgwepI1gxFAITBr5IZJ4AaABAg.AddHLtEm4qWAddTFvfTgdE"
-  },
-  {
-   "id": "UgwtIJNi66PErt_8hdx4AaABAg",
-   "vid": "XtaqGsKf6dg",
-   "deleted": true,
-   "posted": "2026-11-26 00:50",
-   "found": "2026-11-26 02:27",
-   "confidence": "확실",
-   "severity": 2,
-   "kind": "직접 비하",
-   "category": "팬덤비하",
-   "target": "그룹 전체",
-   "theme": "팬덤 비하",
-   "artist": "리센느",
-   "implied": "리센느는 노인네 팬들이 밀어 주는 것일 뿐이고 6개월 뒤면 끝난다",
-   "reason": "'노인네 픽'으로 팬덤을 비하하고 6개월 시한부 몰락을 예언한다.",
-   "text": "그만 좀 까불어\n너네 노인네 픽일 뿐이야\n6개월 남았다",
-   "video": "리센느 MZ즈 메이·제나가 추는 아이브 룩스캔킬",
-   "channel": "되감냥이",
-   "link": "https://www.youtube.com/watch?v=XtaqGsKf6dg&lc=UgwtIJNi66PErt_8hdx4AaABAg"
   },
   {
    "id": "UgzADPLfVexdcsoL9qB4AaABAg",
@@ -39868,26 +39828,6 @@
    "video": "리센느 원이와 챌린지 춘 배우 전소영의 춤 실력ㅋㅋ #리센느 #RESCENE #원이",
    "channel": "덕후지인",
    "link": "https://www.youtube.com/watch?v=GoKOZgZoYPY&lc=UgzqAfUiEAXhcJEQ9Gh4AaABAg"
-  },
-  {
-   "id": "UgyJ_1fFGZ5Cjkj-HsV4AaABAg",
-   "vid": "b2G5gvi-_A8",
-   "deleted": true,
-   "posted": "2026-11-23 15:11",
-   "found": "2026-11-23 23:23",
-   "confidence": "의심",
-   "severity": 1,
-   "kind": "돌려까기",
-   "category": "기타",
-   "target": "그룹 전체",
-   "theme": "타그룹 인기 비교",
-   "artist": "리센느",
-   "implied": "H2H는 팔로워가 270만인데 리센느는 그만큼 인기가 없다",
-   "reason": "'5th gen is taking over' 영상에 '(just saying)'을 붙여 타그룹 수치를 들이밀며 리센느의 인기를 깎아내리는 비교로 읽혀 사람 확인이 필요하다.",
-   "text": "H2H has 2.7 million (just saying)",
-   "video": "5th gen is taking over! No hate to other groups#kpop #rescene #babymonster #illit #mamaawards",
-   "channel": "𝐙𝐘𝐗",
-   "link": "https://www.youtube.com/watch?v=b2G5gvi-_A8&lc=UgyJ_1fFGZ5Cjkj-HsV4AaABAg"
   },
   {
    "id": "UgwA4d17e8yeuzGmAoF4AaABAg.Ad0w28xwvWEAdXze48nyzs",
