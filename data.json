@@ -1,10 +1,10 @@
 {
- "updated_at": "2026-11-30 08:42",
+ "updated_at": "2026-11-30 12:17",
  "since": "2026-11-22",
  "api": "https://iridan-watch-api.dstorage-dev.workers.dev",
- "videos_tracked": 2031,
- "comments_collected": 77104,
- "comments_checked": 77104,
+ "videos_tracked": 2057,
+ "comments_collected": 77119,
+ "comments_checked": 77119,
  "videos_flagged": [
   {
    "video_id": "2dKquinaIkc",
@@ -1103,7 +1103,7 @@
  "themes_7d": [
   {
    "theme": "팬덤 비하",
-   "count": 246,
+   "count": 245,
    "indirect": 128
   },
   {
@@ -1123,7 +1123,7 @@
   },
   {
    "theme": "인기 조롱",
-   "count": 96,
+   "count": 97,
    "indirect": 73
   },
   {
@@ -1170,7 +1170,7 @@
   },
   {
    "theme": "인기 조롱",
-   "count": 165,
+   "count": 166,
    "indirect": 120
   },
   {
@@ -1564,6 +1564,26 @@
    "video": "일간 1위를 하지 못하고 있다는 리센느 With",
    "channel": "돌바라기",
    "link": "https://www.youtube.com/watch?v=o9uosX58qGk&lc=UgxwAEHXGgaPE6wiHgF4AaABAg"
+  },
+  {
+   "id": "Ugy-aaGrBD1KmsJK2y14AaABAg",
+   "vid": "fi5ywY_SJTM",
+   "deleted": false,
+   "posted": "2026-11-30 12:03",
+   "found": "2026-11-30 12:17",
+   "confidence": "확실",
+   "severity": 2,
+   "kind": "직접 비하",
+   "category": "인신공격/조롱",
+   "target": "그룹 전체",
+   "theme": "인기 조롱",
+   "artist": "리센느",
+   "implied": "리센느는 이미 죽어가는 그룹이고 방송 출연도 재미없어서 잠깐 연명할 뿐이다",
+   "reason": "'산소호흡기로 수명연장'이라는 표현으로 그룹이 사실상 끝물이라고 조롱하고 방송이 재미없다고 깎아내린다.",
+   "text": "리센느 산소호흡기로 잠깐 수명연장 해 줄 수는 있겠지만.. 그냥 방송 자체가 너무 재미 없음",
+   "video": "결국 전참시 이어 1박2일까지 터뜨린 리센느",
+   "channel": "리썰냥",
+   "link": "https://www.youtube.com/watch?v=fi5ywY_SJTM&lc=Ugy-aaGrBD1KmsJK2y14AaABAg"
   },
   {
    "id": "UgxSrJcM7IOwEEvpNmF4AaABAg",
@@ -32566,26 +32586,6 @@
    "link": "https://www.youtube.com/watch?v=YtVjkgHdhc4&lc=UgzhSN7PQqYn10yL2594AaABAg"
   },
   {
-   "id": "UgxaTxN9WiGuZ-7fp3R4AaABAg.AdgkP9v2VcnAdgmt0rWpHH",
-   "vid": "LzTTtwrzw8Q",
-   "deleted": true,
-   "posted": "2026-11-27 08:26",
-   "found": "2026-11-27 08:42",
-   "confidence": "의심",
-   "severity": 1,
-   "kind": "돌려까기",
-   "category": "팬덤비하",
-   "target": "팬덤",
-   "theme": "팬덤 비하",
-   "artist": "리센느",
-   "implied": "리브의 '뒤진다' 발언을 감싸는 팬들은 어렵게 사는 사람들이고 사실도 받아들이지 못한다",
-   "reason": "말실수를 사실로 기정사실화하고 이를 해명하는 팬들을 '어렵게 사는 애들'이라며 깎아내린다.",
-   "text": "@(계정) 애들이 어렵게 사는거지 ㅋㅋ 있는 그대로 받아들일 줄도 모르고",
-   "video": "라방 중 필터 없이 나온 리브 말실수ㅋㅋ #리센느 #원이 #리브 #미나미 #메이 #제나 #프리티걸 #러브어택 #with",
-   "channel": "뮤드숏",
-   "link": "https://www.youtube.com/watch?v=LzTTtwrzw8Q&lc=UgxaTxN9WiGuZ-7fp3R4AaABAg.AdgkP9v2VcnAdgmt0rWpHH"
-  },
-  {
    "id": "UgzRGomnc9OhrPzn0GF4AaABAg",
    "vid": "V_-6I3HNcnE",
    "deleted": false,
@@ -32666,46 +32666,6 @@
    "link": "https://www.youtube.com/watch?v=LzTTtwrzw8Q&lc=UgxiQelCp5AvzLZe3ZJ4AaABAg"
   },
   {
-   "id": "UgxaTxN9WiGuZ-7fp3R4AaABAg.AdgkP9v2VcnAdgljIS-p5_",
-   "vid": "LzTTtwrzw8Q",
-   "deleted": true,
-   "posted": "2026-11-27 08:16",
-   "found": "2026-11-27 08:42",
-   "confidence": "의심",
-   "severity": 1,
-   "kind": "돌려까기",
-   "category": "팬덤비하",
-   "target": "팬덤",
-   "theme": "팬덤 비하",
-   "artist": "리센느",
-   "implied": "리브가 '뒤진다'라고 말한 게 사실인데 리마인들이 억지로 우겨서 창피하다",
-   "reason": "팬을 자처하며 말실수를 기정사실화하고 팬덤을 질린다·창피하다고 깎아내리지만, 팬덤 내 다툼일 수 있어 사람 확인이 필요합니다.",
-   "text": "@(계정) 진짜 질린다 우길껄 우겨야지 리마인으로서 창피하다 뭐가 독이 되는 줄도 모르고",
-   "video": "라방 중 필터 없이 나온 리브 말실수ㅋㅋ #리센느 #원이 #리브 #미나미 #메이 #제나 #프리티걸 #러브어택 #with",
-   "channel": "뮤드숏",
-   "link": "https://www.youtube.com/watch?v=LzTTtwrzw8Q&lc=UgxaTxN9WiGuZ-7fp3R4AaABAg.AdgkP9v2VcnAdgljIS-p5_"
-  },
-  {
-   "id": "UgxaTxN9WiGuZ-7fp3R4AaABAg.AdgkP9v2VcnAdglAwx27or",
-   "vid": "LzTTtwrzw8Q",
-   "deleted": true,
-   "posted": "2026-11-27 08:11",
-   "found": "2026-11-27 08:42",
-   "confidence": "의심",
-   "severity": 1,
-   "kind": "돌려까기",
-   "category": "돌려까기",
-   "target": "멤버",
-   "theme": "리브 말실수 논란",
-   "artist": "리브",
-   "implied": "리브가 실제로 '뒤진다'라고 말했다",
-   "reason": "옹호하는 팬들을 탓하며 리브의 욕설 발언을 기정사실화한다.",
-   "text": "@(계정) 라고 … 억지 부리지말자니까 ? 너희가 이러는게 더 욕 먹이는거다",
-   "video": "라방 중 필터 없이 나온 리브 말실수ㅋㅋ #리센느 #원이 #리브 #미나미 #메이 #제나 #프리티걸 #러브어택 #with",
-   "channel": "뮤드숏",
-   "link": "https://www.youtube.com/watch?v=LzTTtwrzw8Q&lc=UgxaTxN9WiGuZ-7fp3R4AaABAg.AdgkP9v2VcnAdglAwx27or"
-  },
-  {
    "id": "UgyxlKxcwGR2yKxpYk54AaABAg.AdcZXBEMQEBAdgl9YCYnvW",
    "vid": "eNkFPBrG6js",
    "deleted": false,
@@ -32744,26 +32704,6 @@
    "video": "결국 특이점 와버린 리센느 미나미 #원이 #메이 #제나 #미나미 #리센느 #rescene #안원잘부",
    "channel": "IDOLCATCHUP",
    "link": "https://www.youtube.com/watch?v=pSTAsOJxHDc&lc=UgyDsNiHSpac0IXZBZd4AaABAg"
-  },
-  {
-   "id": "UgxaTxN9WiGuZ-7fp3R4AaABAg",
-   "vid": "LzTTtwrzw8Q",
-   "deleted": true,
-   "posted": "2026-11-27 08:04",
-   "found": "2026-11-27 08:42",
-   "confidence": "의심",
-   "severity": 1,
-   "kind": "돌려까기",
-   "category": "인신공격/조롱",
-   "target": "멤버",
-   "theme": "리브 말실수 논란",
-   "artist": "리센느",
-   "implied": "리브가 '뒤진다'고 말한 것이 맞는데 팬들이 억지로 감싼다",
-   "reason": "리브의 말실수를 기정사실화하며 팬들의 해명을 조롱하는 뉘앙스로 사람 확인 필요.",
-   "text": "정확히 ”뒤진다“ 라고 들리는데 하면 안됨? \n억지 부리지말고 인정할껀 인정하자\n억지부리면서 커버 치는 꼴이 더 웃기다 얘들아",
-   "video": "라방 중 필터 없이 나온 리브 말실수ㅋㅋ #리센느 #원이 #리브 #미나미 #메이 #제나 #프리티걸 #러브어택 #with",
-   "channel": "뮤드숏",
-   "link": "https://www.youtube.com/watch?v=LzTTtwrzw8Q&lc=UgxaTxN9WiGuZ-7fp3R4AaABAg"
   },
   {
    "id": "UgzJAsUD-pX4IIvb3Tl4AaABAg",
@@ -33124,26 +33064,6 @@
    "video": "리센느 5명 칼군무, AI가 채점해 봤더니…",
    "channel": "덕심저장소",
    "link": "https://www.youtube.com/watch?v=VKeYFDpX6xM&lc=UgyxSgMdr8ibsz0r_BV4AaABAg"
-  },
-  {
-   "id": "UgxsnexKXW4BAxYjN9h4AaABAg",
-   "vid": "merUgL1kLgI",
-   "deleted": true,
-   "posted": "2026-11-27 04:07",
-   "found": "2026-11-27 05:30",
-   "confidence": "의심",
-   "severity": 1,
-   "kind": "돌려까기",
-   "category": "팬덤비하",
-   "target": "팬덤",
-   "theme": "팬덤 비하",
-   "artist": "리센느",
-   "implied": "도미노 피자는 어린 자녀와 부모가 사는 것이다",
-   "reason": "팬덤이 13세 이하와 35세 이상 부모뿐이라는 식의 연령 프레임 비하다.",
-   "text": "13세이하 자녀가 35세 이상 부모에게 피자 사달라고 조르면 돈 다내고 사주니깐",
-   "video": "포카 5장 다 주고도 50대 불매 맞은 도미노 #리센느",
-   "channel": "하마트",
-   "link": "https://www.youtube.com/watch?v=merUgL1kLgI&lc=UgxsnexKXW4BAxYjN9h4AaABAg"
   },
   {
    "id": "Ugy70-ZpGHHsk4T5imF4AaABAg.AdfTiuYCIxEAdgJs4Xo-z-",
