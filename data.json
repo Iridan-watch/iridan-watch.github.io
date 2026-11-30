@@ -1,10 +1,10 @@
 {
- "updated_at": "2026-11-30 13:29",
+ "updated_at": "2026-11-30 15:24",
  "since": "2026-11-22",
  "api": "https://iridan-watch-api.dstorage-dev.workers.dev",
- "videos_tracked": 2069,
- "comments_collected": 77127,
- "comments_checked": 77127,
+ "videos_tracked": 2086,
+ "comments_collected": 77132,
+ "comments_checked": 77132,
  "videos_flagged": [
   {
    "video_id": "2dKquinaIkc",
@@ -5484,26 +5484,6 @@
    "video": "의미없는 상이라고 리센느 MAMA 수상 깎아내리다 '10년 명단' 보고 역풍 맞은 이유",
    "channel": "탄픽",
    "link": "https://www.youtube.com/watch?v=t_FO4s0AY8E&lc=Ugy-z2_r3FZ7-7-Yz154AaABAg"
-  },
-  {
-   "id": "Ugy8JQzplZjbeB9JykN4AaABAg",
-   "vid": "nQlAYlnvWV8",
-   "deleted": true,
-   "posted": "2026-11-27 10:20",
-   "found": "2026-11-27 12:17",
-   "confidence": "확실",
-   "severity": 2,
-   "kind": "직접 비하",
-   "category": "실력비하",
-   "target": "멤버",
-   "theme": "원이 춤 실력",
-   "artist": "리센느",
-   "implied": "원이는 춤을 못 춘다",
-   "reason": "춤 실력을 단정적으로 비하하고 로봇 같다고 조롱.",
-   "text": "춤은 정말 못추는군.. ㅠㅠ 로봇같애",
-   "video": "거제소녀 원이가 추는 '아틀란티스 소녀' 댄브 ㄷㄷ #RESCENE #원이 #아틀란티스소녀",
-   "channel": "onrepeat.shorts",
-   "link": "https://www.youtube.com/watch?v=nQlAYlnvWV8&lc=Ugy8JQzplZjbeB9JykN4AaABAg"
   },
   {
    "id": "Ugwt9J6m6lwFGA0wK-Z4AaABAg",
