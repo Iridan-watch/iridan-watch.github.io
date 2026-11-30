@@ -1,10 +1,10 @@
 {
- "updated_at": "2026-11-30 12:17",
+ "updated_at": "2026-11-30 13:29",
  "since": "2026-11-22",
  "api": "https://iridan-watch-api.dstorage-dev.workers.dev",
- "videos_tracked": 2057,
- "comments_collected": 77119,
- "comments_checked": 77119,
+ "videos_tracked": 2069,
+ "comments_collected": 77127,
+ "comments_checked": 77127,
  "videos_flagged": [
   {
    "video_id": "2dKquinaIkc",
@@ -1103,7 +1103,7 @@
  "themes_7d": [
   {
    "theme": "팬덤 비하",
-   "count": 245,
+   "count": 244,
    "indirect": 128
   },
   {
