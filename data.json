@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-01 12:33",
+ "updated_at": "2026-12-01 13:05",
  "since": "2026-11-22",
  "api": "https://iridan-watch-api.dstorage-dev.workers.dev",
  "videos_tracked": 2280,
@@ -1390,12 +1390,12 @@
   },
   {
    "theme": "활동 방식 조롱",
-   "count": 103,
-   "indirect": 78
+   "count": 101,
+   "indirect": 77
   },
   {
    "theme": "노래 실력 부족",
-   "count": 95,
+   "count": 93,
    "indirect": 45
   },
   {
@@ -1420,8 +1420,8 @@
   },
   {
    "theme": "라이브 논란",
-   "count": 55,
-   "indirect": 39
+   "count": 53,
+   "indirect": 38
   }
  ],
  "themes_all": [
