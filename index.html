@@ -161,6 +161,29 @@
     .video { max-width: 100%; }
     .vside { position: static; max-height: 230px; }
   }
+  .viz-root { --s1: #257de0; --s2: #f47230; --s3c: #00b894; --s4: #f2a600; --s5: #ee7fac; --s6: #008a17;
+              --grid: #ecebe7; --axis: #8a877f; position: relative; }
+  @media (prefers-color-scheme: dark) {
+    .viz-root { --s1: #338ced; --s2: #e76624; --s3c: #00a888; --s4: #d28e05; --s5: #e24d8b; --s6: #0aac23;
+                --grid: #2c2c30; --axis: #8d8a83; }
+  }
+  .vizbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 8px; }
+  .vizbar .seg { margin: 0; }
+  .legend { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 12.5px; color: var(--muted); margin: 4px 0 2px; }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .legend i { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+  .legend i.line { height: 3px; border-radius: 2px; }
+  #chart svg { width: 100%; height: auto; display: block; overflow: visible; }
+  #chart text { font-size: 11px; fill: var(--axis); font-family: inherit; }
+  .tip { position: absolute; pointer-events: none; background: var(--panel); border: 1px solid var(--line); border-radius: 8px;
+         padding: 8px 10px; font-size: 12.5px; box-shadow: 0 4px 14px rgba(0,0,0,.12); min-width: 140px; z-index: 3; }
+  .tip b { display: block; margin-bottom: 4px; }
+  .tip div { display: flex; justify-content: space-between; gap: 12px; }
+  .tip i { width: 9px; height: 9px; border-radius: 2px; display: inline-block; margin-right: 5px; }
+  .ttable { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  .ttable th, .ttable td { text-align: right; padding: 4px 6px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  .ttable th:first-child, .ttable td:first-child { text-align: left; }
+  .twrap { max-height: 280px; overflow: auto; }
   footer { margin-top: 36px; font-size: 13px; color: var(--muted); }
 </style>
 </head>
@@ -179,6 +202,21 @@
   </ol>
 
   <section class="stats" id="stats"></section>
+
+  <section class="box viz-root" id="trendBox" hidden>
+    <h2>악플 추이 <span style="color:var(--muted);font-weight:400;font-size:13px">· 댓글 작성일 기준 · 최근 30일</span></h2>
+    <div class="vizbar">
+      <div class="seg" id="trendSeg">
+        <button data-view="total" class="on">확실 / 의심</button>
+        <button data-view="artist">멤버별</button>
+      </div>
+      <button class="btn" id="trendTableBtn">표로 보기</button>
+    </div>
+    <div class="legend" id="trendLegend"></div>
+    <div id="chart"></div>
+    <div class="tip" id="tip" hidden></div>
+    <div class="twrap" id="trendTable" hidden></div>
+  </section>
 
   <section class="box" id="submitBox" hidden>
     <h2>영상 링크로 수집 요청</h2>
@@ -475,6 +513,102 @@
     $("cleanBtn").disabled = false;
   });
 
+  // ---- 악플 추이 차트 (SVG, 단일 축) ----
+  const ARTIST_COLORS = ["--s1", "--s2", "--s3c", "--s4", "--s5", "--s6"]; // 리센느, 원이, 리브, 미나미, 메이, 제나 (고정 순서)
+  let trendView = "total";
+  function trendSeries() {
+    const t = data.trend || [];
+    if (trendView === "total")
+      return { kind: "stack", keys: [["sure", "확실", "--s1"], ["suspect", "의심", "--s2"]], rows: t };
+    const arts = data.artists || ["리센느", "원이", "리브", "미나미", "메이", "제나"];
+    return { kind: "line", keys: arts.map((a, i) => [a, a, ARTIST_COLORS[i]]),
+             rows: t.map((d) => ({ date: d.date, comments: d.comments, ...d.artists })) };
+  }
+  function drawTrend() {
+    const box = $("chart"); if (!box || !(data.trend || []).length) return;
+    const S = trendSeries(), rows = S.rows, n = rows.length;
+    const W = Math.max(320, box.clientWidth || 800), H = 220, m = { l: 34, r: 10, t: 10, b: 24 };
+    const iw = W - m.l - m.r, ih = H - m.t - m.b, step = iw / n;
+    const val = (r, k) => r[k] || 0;
+    const maxV = Math.max(1, ...rows.map((r) => S.kind === "stack" ? S.keys.reduce((a, [k]) => a + val(r, k), 0)
+                                                                    : Math.max(...S.keys.map(([k]) => val(r, k)))));
+    const nice = (v) => { const p = Math.pow(10, Math.floor(Math.log10(v))); const f = v / p; return (f <= 1 ? 1 : f <= 2 ? 2 : f <= 5 ? 5 : 10) * p; };
+    const top = nice(maxV), y = (v) => m.t + ih - (v / top) * ih;
+    const ticks = [0, top / 2, top];
+    let g = ticks.map((t) => `<line x1="${m.l}" x2="${W - m.r}" y1="${y(t)}" y2="${y(t)}" stroke="var(--grid)" stroke-width="1"/>
+      <text x="${m.l - 6}" y="${y(t) + 4}" text-anchor="end">${fmt(t)}</text>`).join("");
+    const every = Math.max(1, Math.ceil(n / Math.max(2, Math.floor(iw / 48)))); // 라벨 사이 최소 48px
+    g += rows.map((r, i) => i % every === 0
+      ? `<text x="${m.l + step * i + step / 2}" y="${H - 6}" text-anchor="middle">${r.date.slice(5).replace("-", "/")}</text>` : "").join("");
+    if (S.kind === "stack") {
+      const bw = Math.max(3, Math.min(22, step * 0.62)), gap = 2;
+      g += rows.map((r, i) => {
+        let acc = 0, out = "";
+        const x = m.l + step * i + (step - bw) / 2;
+        const segs = S.keys.filter(([k]) => val(r, k) > 0);
+        segs.forEach(([k, , c], j) => {
+          const v = val(r, k), y0 = y(acc), y1 = y(acc + v);
+          const hgt = Math.max(1, y0 - y1 - (j > 0 ? gap : 0));
+          const isTop = j === segs.length - 1, rr = Math.min(4, bw / 2, hgt / 2);
+          const yy = y1;
+          out += isTop
+            ? `<path d="M${x},${yy + hgt} V${yy + rr} Q${x},${yy} ${x + rr},${yy} H${x + bw - rr} Q${x + bw},${yy} ${x + bw},${yy + rr} V${yy + hgt} Z" fill="var(${c})"/>`
+            : `<rect x="${x}" y="${yy}" width="${bw}" height="${hgt}" fill="var(${c})"/>`;
+          acc += v;
+        });
+        return out;
+      }).join("");
+    } else {
+      g += S.keys.map(([k, , c]) => {
+        const pts = rows.map((r, i) => `${(m.l + step * i + step / 2).toFixed(1)},${y(val(r, k)).toFixed(1)}`).join(" ");
+        return `<polyline points="${pts}" fill="none" stroke="var(${c})" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`;
+      }).join("");
+    }
+    g += `<line id="xhair" x1="0" x2="0" y1="${m.t}" y2="${m.t + ih}" stroke="var(--axis)" stroke-width="1" stroke-dasharray="3 3" visibility="hidden"/>`;
+    g += `<g id="hoverDots"></g>`;
+    g += rows.map((r, i) => `<rect class="hit" data-i="${i}" x="${m.l + step * i}" y="${m.t}" width="${step}" height="${ih}" fill="transparent"/>`).join("");
+    box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="일별 악플 추이">${g}</svg>`;
+    $("trendLegend").innerHTML = S.keys.map(([, lab, c]) =>
+      `<span><i class="${S.kind === "line" ? "line" : ""}" style="background:var(${c})"></i>${esc(lab)}</span>`).join("");
+    const svg = box.querySelector("svg");
+    const showTip = (i) => {
+      const r = rows[i], cx = m.l + step * i + step / 2;
+      const xh = svg.querySelector("#xhair"); xh.setAttribute("x1", cx); xh.setAttribute("x2", cx); xh.setAttribute("visibility", "visible");
+      svg.querySelector("#hoverDots").innerHTML = S.kind === "line" ? S.keys.map(([k, , c]) =>
+        `<circle cx="${cx}" cy="${y(val(r, k))}" r="4" fill="var(${c})" stroke="var(--panel)" stroke-width="2"/>`).join("") : "";
+      const sum = S.keys.reduce((a, [k]) => a + val(r, k), 0);
+      const lines = (S.kind === "line" ? [...S.keys].sort((a, b) => val(r, b[0]) - val(r, a[0])) : S.keys)
+        .map(([k, lab, c]) => `<div><span><i style="background:var(${c})"></i>${esc(lab)}</span><span>${fmt(val(r, k))}</span></div>`).join("");
+      const tip = $("tip");
+      tip.innerHTML = `<b>${r.date}</b>${lines}<div style="border-top:1px solid var(--line);margin-top:4px;padding-top:4px"><span>악플 합계</span><span>${fmt(sum)}</span></div>
+        <div><span>모은 댓글</span><span>${fmt(r.comments)}</span></div>
+        <div><span>악플 비율</span><span>${r.comments ? (sum / r.comments * 100).toFixed(1) : "0"}%</span></div>`;
+      tip.hidden = false;
+      const bb = svg.getBoundingClientRect(), host = $("trendBox").getBoundingClientRect();
+      const px = bb.left - host.left + (cx / W) * bb.width, tw = tip.offsetWidth;
+      tip.style.left = Math.min(host.width - tw - 8, Math.max(8, px + 12 + tw > host.width ? px - tw - 12 : px + 12)) + "px";
+      tip.style.top = (bb.top - host.top + 10) + "px";
+    };
+    const hide = () => { $("tip").hidden = true; const xh = svg.querySelector("#xhair"); if (xh) xh.setAttribute("visibility", "hidden");
+                         const hd = svg.querySelector("#hoverDots"); if (hd) hd.innerHTML = ""; };
+    svg.addEventListener("pointermove", (e) => { const h = e.target.closest(".hit"); h ? showTip(+h.dataset.i) : hide(); });
+    svg.addEventListener("pointerleave", hide);
+    // 표 보기
+    $("trendTable").innerHTML = `<table class="ttable"><thead><tr><th>날짜</th>${S.keys.map(([, lab]) => `<th>${esc(lab)}</th>`).join("")}<th>모은 댓글</th></tr></thead><tbody>` +
+      [...rows].reverse().map((r) => `<tr><td>${r.date}</td>${S.keys.map(([k]) => `<td>${fmt(val(r, k))}</td>`).join("")}<td>${fmt(r.comments)}</td></tr>`).join("") + "</tbody></table>";
+  }
+  $("trendSeg").addEventListener("click", (e) => {
+    const b = e.target.closest("button"); if (!b) return;
+    trendView = b.dataset.view;
+    document.querySelectorAll("#trendSeg button").forEach((x) => x.classList.toggle("on", x === b));
+    drawTrend();
+  });
+  $("trendTableBtn").addEventListener("click", () => {
+    const t = $("trendTable"); t.hidden = !t.hidden;
+    $("chart").hidden = !t.hidden; $("trendTableBtn").textContent = t.hidden ? "표로 보기" : "그래프로 보기";
+  });
+  let rz; window.addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(drawTrend, 150); });
+
   // ---- 소속사 제보 양식 (themuze.kr/protect) 칸 순서 그대로 ----
   const copyText = async (t) => {
     try { await navigator.clipboard.writeText(t); return true; }
@@ -758,6 +892,7 @@
       if (!api) { $("reportedTab").hidden = true; $("reactHelp").hidden = true; $("hideDone").parentElement.hidden = true; $("onlyPending").parentElement.hidden = true; }
       else { $("admin").hidden = false; $("submitBox").hidden = false; }
       renderVideos();
+      if ((d.trend || []).length) { $("trendBox").hidden = false; drawTrend(); }
       $("updated").textContent = `${d.since} 이후 업로드된 영상 기준 · 마지막 갱신 ${d.updated_at} (KST)`;
       $("stats").innerHTML = [
         [fmt(d.items.length), "찾은 악플 (확실+의심)"],
