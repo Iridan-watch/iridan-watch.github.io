@@ -1,8 +1,8 @@
 {
- "updated_at": "2026-12-01 12:31",
+ "updated_at": "2026-12-01 12:33",
  "since": "2026-11-22",
  "api": "https://iridan-watch-api.dstorage-dev.workers.dev",
- "videos_tracked": 2279,
+ "videos_tracked": 2280,
  "comments_collected": 91979,
  "comments_checked": 91979,
  "videos_flagged": [
@@ -1347,6 +1347,9 @@
    }
   }
  ],
+ "repeat_rule": {
+  "min": 3
+ },
  "artists": [
   "리센느",
   "원이",
@@ -63643,6 +63646,504 @@
    "video": "일간 1위를 하지 못하고 있다는 리센느 With",
    "channel": "돌바라기",
    "link": "https://www.youtube.com/watch?v=o9uosX58qGk&lc=UgwcQtpzgY1C0sWawfh4AaABAg"
+  }
+ ],
+ "repeat_accounts": [
+  {
+   "acc": "d873d342dd",
+   "handle": "@Th•••2m",
+   "count": 16,
+   "last": "2026-11-30 17:47",
+   "ids": [
+    "UgwKMM6ZpFeoY_ttcGN4AaABAg",
+    "UgwiWX_jqHwUb2_FRBh4AaABAg",
+    "UgwiWX_jqHwUb2_FRBh4AaABAg.AdVymBUW0HcAdW5TpX21F6",
+    "UgwiWX_jqHwUb2_FRBh4AaABAg.AdVymBUW0HcAda2w4RFJ2M",
+    "Ugwq2o8ofOAjsCka9yp4AaABAg",
+    "UgxUbZqlaAEf2C1LmL54AaABAg",
+    "UgxgCSV2nKKXRsWs2rl4AaABAg",
+    "Ugy4cKhQXtatyzy7KHd4AaABAg",
+    "UgyM3Gn0JRWdIc3R7VR4AaABAg",
+    "UgyYDHoG5H-NQ1YCvpB4AaABAg",
+    "Ugyapa_3H2zZpzZZec94AaABAg",
+    "UgygYxUIcLqPZ9VD9q54AaABAg",
+    "UgyxcZyLCfAjQDirYaF4AaABAg",
+    "UgyxcZyLCfAjQDirYaF4AaABAg.AdfBgjrAeq2AdjSujmwXOW",
+    "UgzNKXX3C5CtlS_QUxF4AaABAg",
+    "UgzTD8mIUrfC-sEV4gF4AaABAg"
+   ],
+   "cats": [
+    "돌려까기",
+    "실력비하",
+    "인신공격/조롱"
+   ]
+  },
+  {
+   "acc": "1015f1a18f",
+   "handle": "@구구•••6e",
+   "count": 12,
+   "last": "2026-11-30 15:14",
+   "ids": [
+    "UgwWZSc7AzaTACWav_V4AaABAg",
+    "UgxSxRNEwY3wNIYK8kx4AaABAg",
+    "Ugy19_MmayAqUHywwVl4AaABAg",
+    "Ugy66hrUTBo-oiQr-oR4AaABAg",
+    "Ugy90NVI7EktJjXyERx4AaABAg",
+    "UgyI65768cuz5HVEnpB4AaABAg",
+    "UgyVyIC8bR5letgUSCh4AaABAg",
+    "UgzJyvKXHr01-qz7FMJ4AaABAg",
+    "UgzTwOaeCYyy7tzXTU94AaABAg",
+    "UgzWKX1lIWv7k26IfHx4AaABAg",
+    "UgzlHJbGHRzFKKuf7jR4AaABAg",
+    "UgzoWYruRSFR_RfgCo54AaABAg"
+   ],
+   "cats": [
+    "팬덤비하",
+    "실력비하",
+    "욕설/모욕"
+   ]
+  },
+  {
+   "acc": "6d1c818ba9",
+   "handle": "@ma•••72",
+   "count": 10,
+   "last": "2026-11-30 22:58",
+   "ids": [
+    "Ugw-Rggvihfzv8UOX-N4AaABAg",
+    "UgwjAU5gvk-7J9G-Frd4AaABAg",
+    "Ugx627auU_YUWUu3gp14AaABAg",
+    "UgxmEo19ddr-poVwPRF4AaABAg",
+    "UgxmEo19ddr-poVwPRF4AaABAg.AdVL5AeZgGAAdVO0YrlLWn",
+    "UgxmEo19ddr-poVwPRF4AaABAg.AdVL5AeZgGAAdVPJiweeMS",
+    "Ugy4cD9rrc2PzYC4J3V4AaABAg",
+    "UgyG-wGoFf12Z4eDccp4AaABAg",
+    "Ugye7-HubvU33BaxoJh4AaABAg",
+    "UgzQjvLs43HLUM4Qpyp4AaABAg"
+   ],
+   "cats": [
+    "팬덤비하",
+    "인신공격/조롱"
+   ]
+  },
+  {
+   "acc": "75d042225e",
+   "handle": "@lo•••bi",
+   "count": 9,
+   "last": "2026-11-18 04:47",
+   "ids": [
+    "Ugw5cCcUmtplE8CdmRl4AaABAg.Ad15ImZXdZbAdKC6s5rL-n",
+    "Ugw5cCcUmtplE8CdmRl4AaABAg.Ad15ImZXdZbAdKCDobdow3",
+    "UgxfYQQYtQbq8XePeml4AaABAg.Ad05nXh34g4Ad06jbfUfbA",
+    "UgyB4lGeL76Og43ks-l4AaABAg.Ad3q5XWAXhBAdKD98_dVer",
+    "UgyFHjKqD2eV7T6CF0x4AaABAg.Ad3Jan6cxAKAdKDjIEvymV",
+    "UgzbdYxRYe3ZhN-dtWh4AaABAg.Ad02OscP7TBAd06XQ74uu-",
+    "UgztHI1DR2yCjMetoTN4AaABAg.Ad01d5QCPREAd06IoKuTia",
+    "Ugzy7XArMD5y8lZg59d4AaABAg.Ad17fEJ_tBGAdKD-eYxzbB",
+    "Ugzy7XArMD5y8lZg59d4AaABAg.Ad17fEJ_tBGAdKD6Xu_937"
+   ],
+   "cats": [
+    "팬덤비하",
+    "혐오/차별",
+    "인신공격/조롱"
+   ]
+  },
+  {
+   "acc": "9c6a17d35f",
+   "handle": "@so•••89",
+   "count": 9,
+   "last": "2026-11-21 20:29",
+   "ids": [
+    "Ugy-MNWUB6_FhKSy3PF4AaABAg.Ad0LSWdwqzWAdT_52n7GLw",
+    "Ugy2keoiV6mN-ZVbEVl4AaABAg.Ad0oaV7u9xbAd1-7cvwErS",
+    "UgzLOhoqCQokx7Dlv394AaABAg",
+    "UgzLOhoqCQokx7Dlv394AaABAg.AdTZl4jVffnAdT_P-ypbwQ",
+    "UgzLOhoqCQokx7Dlv394AaABAg.AdTZl4jVffnAdTa11PN2QV",
+    "UgzLOhoqCQokx7Dlv394AaABAg.AdTZl4jVffnAdTa5PMYk4_",
+    "UgzLOhoqCQokx7Dlv394AaABAg.AdTZl4jVffnAdTbZpn151J",
+    "UgzLOhoqCQokx7Dlv394AaABAg.AdTZl4jVffnAdTcwOOxytN",
+    "Ugzvj2Mr6IRhg8ECTWF4AaABAg.Ad0nxc4vKy3Ad0zqmM-S0L"
+   ],
+   "cats": [
+    "팬덤비하",
+    "실력비하",
+    "인신공격/조롱"
+   ]
+  },
+  {
+   "acc": "6f3bbdf0da",
+   "handle": "@ph•••kf",
+   "count": 7,
+   "last": "2026-11-21 21:10",
+   "ids": [
+    "UgzfUxJA0nVlmuU09Vl4AaABAg",
+    "UgzfUxJA0nVlmuU09Vl4AaABAg.AdTcVDK0-UNAdTcs9LLmdE",
+    "UgzfUxJA0nVlmuU09Vl4AaABAg.AdTcVDK0-UNAdTe9P1qgvw",
+    "UgzfUxJA0nVlmuU09Vl4AaABAg.AdTcVDK0-UNAdTfHw8O7SM",
+    "UgzfUxJA0nVlmuU09Vl4AaABAg.AdTcVDK0-UNAdTfeZCjnqY",
+    "UgzfUxJA0nVlmuU09Vl4AaABAg.AdTcVDK0-UNAdTghJ0jXux",
+    "UgzfUxJA0nVlmuU09Vl4AaABAg.AdTcVDK0-UNAdThchUun7p"
+   ],
+   "cats": [
+    "팬덤비하",
+    "실력비하",
+    "인신공격/조롱"
+   ]
+  },
+  {
+   "acc": "d08f94e1e8",
+   "handle": "@ux•••kd",
+   "count": 7,
+   "last": "2026-11-24 10:19",
+   "ids": [
+    "UgxrGulLPYfRGptTJOR4AaABAg",
+    "UgxrGulLPYfRGptTJOR4AaABAg.AdWXy3ReHV1AdWZ_63s_5a",
+    "UgzP28JUyWL_9G06m4d4AaABAg",
+    "UgzP28JUyWL_9G06m4d4AaABAg.Ad_2Gby7afOAd_3TXNRzbq",
+    "UgzT3IgWqnSGdxV44vZ4AaABAg",
+    "Ugzlm5Twzx3rZVibeRd4AaABAg",
+    "UgzmmiNBik75lesQMix4AaABAg"
+   ],
+   "cats": [
+    "실력비하",
+    "팬덤비하",
+    "돌려까기"
+   ]
+  },
+  {
+   "acc": "4e83fea0f3",
+   "handle": "@ea•••ns",
+   "count": 6,
+   "last": "2026-11-30 17:32",
+   "ids": [
+    "UgwEzr5laYj_hOWuezB4AaABAg.AdArBdn7PnqAdDjGThZ9nz",
+    "UgxtKcH784KMIOvC5oN4AaABAg",
+    "Ugy7mjhEAHKuFr_ZzjB4AaABAg",
+    "Ugz_ik5l4bZuTlDakEt4AaABAg.Ad0cDeiV2BqAdDj8ipzzs_",
+    "Ugzc7OJmlO-xUnGfydF4AaABAg",
+    "Ugzq520Vn87gEV36O9d4AaABAg"
+   ],
+   "cats": [
+    "실력비하",
+    "팬덤비하",
+    "허위사실/루머"
+   ]
+  },
+  {
+   "acc": "175dc6ee9c",
+   "handle": "@하얀•••3s",
+   "count": 6,
+   "last": "2026-12-01 01:46",
+   "ids": [
+    "Ugws-fIRNO1yuUqVIeF4AaABAg",
+    "UgyOIeZxDD1mEbZPoZZ4AaABAg",
+    "UgzB4xSXBAcJHZQn8_d4AaABAg",
+    "UgzE8zeliYh0ePygAyF4AaABAg",
+    "UgzewfkIXV4oqNIFqcN4AaABAg",
+    "UgzyUJgGGIQ73PUFcwd4AaABAg"
+   ],
+   "cats": [
+    "실력비하",
+    "욕설/모욕",
+    "외모비하"
+   ]
+  },
+  {
+   "acc": "9c9772199b",
+   "handle": "@wh•••3u",
+   "count": 5,
+   "last": "2026-11-24 15:30",
+   "ids": [
+    "UgzfORohB_q9Fc6Mcxl4AaABAg",
+    "UgzfORohB_q9Fc6Mcxl4AaABAg.Ad_S6MhQCI2Ad_Sk-ycvbp",
+    "UgzfORohB_q9Fc6Mcxl4AaABAg.Ad_S6MhQCI2Ad_WSMY-iQW",
+    "UgzfORohB_q9Fc6Mcxl4AaABAg.Ad_S6MhQCI2Ad_XW2Ux0MT",
+    "UgzfORohB_q9Fc6Mcxl4AaABAg.Ad_S6MhQCI2Ad_p38Lwsa_"
+   ],
+   "cats": [
+    "실력비하",
+    "인신공격/조롱",
+    "허위사실/루머"
+   ]
+  },
+  {
+   "acc": "79622e1b5c",
+   "handle": "@gr•••ro",
+   "count": 5,
+   "last": "2026-11-25 19:30",
+   "ids": [
+    "UgzJiG_0UsRO9jJLxsJ4AaABAg.Ad8gcwVzhyMAdcp9A6zsXL",
+    "UgzTjk-7Sa_rSX-mqkB4AaABAg",
+    "Ugzy7XArMD5y8lZg59d4AaABAg.Ad17fEJ_tBGAdMCZ8l6bwS",
+    "Ugzy7XArMD5y8lZg59d4AaABAg.Ad17fEJ_tBGAdMCe4O-xSx",
+    "Ugzy7XArMD5y8lZg59d4AaABAg.Ad17fEJ_tBGAdMChWVgqK-"
+   ],
+   "cats": [
+    "팬덤비하"
+   ]
+  },
+  {
+   "acc": "98b54057d2",
+   "handle": "@ST•••IT",
+   "count": 5,
+   "last": "2026-11-29 23:34",
+   "ids": [
+    "UgwaXhNLeo52xNrK4IZ4AaABAg",
+    "Ugx9OMlVLoLqcB9rAnl4AaABAg",
+    "Ugx9OMlVLoLqcB9rAnl4AaABAg.AdmClvQnFLTAdmLb0dk1AJ",
+    "Ugx9OMlVLoLqcB9rAnl4AaABAg.AdmClvQnFLTAdmVrHOM2Z2",
+    "Ugxs4KnsA6RaQtcqo4p4AaABAg"
+   ],
+   "cats": [
+    "실력비하",
+    "팬덤비하"
+   ]
+  },
+  {
+   "acc": "3e642a99f2",
+   "handle": "@포기•••나의",
+   "count": 5,
+   "last": "2026-11-30 10:27",
+   "ids": [
+    "Ugyc8-gsuJQNZGcEIwR4AaABAg",
+    "UgyixZ7Q44yJoXAWKz14AaABAg.Adjlpk_CZZoAdnQ3hQemuS",
+    "Ugyu0UKV3J3gvouWklZ4AaABAg",
+    "Ugyu0UKV3J3gvouWklZ4AaABAg.AdZ_IjzXxGdAdZsUQ5a9W3",
+    "UgzV3DPnuwgt5qCM_s14AaABAg"
+   ],
+   "cats": [
+    "팬덤비하",
+    "돌려까기",
+    "실력비하"
+   ]
+  },
+  {
+   "acc": "2c892757c9",
+   "handle": "@무제•••3v",
+   "count": 4,
+   "last": "2026-11-12 23:14",
+   "ids": [
+    "UgwDDJ4gSmpxKXqWBaV4AaABAg",
+    "UgxR6pEqhWmAZeF0HvJ4AaABAg.Ad0fg104WMtAd6kLoTeiEj",
+    "UgyFHjKqD2eV7T6CF0x4AaABAg.Ad3Jan6cxAKAd6kUWO_f3J",
+    "UgyFHjKqD2eV7T6CF0x4AaABAg.Ad3Jan6cxAKAd6kcXjzLpp"
+   ],
+   "cats": [
+    "팬덤비하"
+   ]
+  },
+  {
+   "acc": "fa72dc9422",
+   "handle": "@da•••oi",
+   "count": 4,
+   "last": "2026-11-14 22:12",
+   "ids": [
+    "Ugw7XKgNKDcSTBGDn2V4AaABAg.Ad4FKI1uGAWAdBmrzVZeTj",
+    "UgwA4d17e8yeuzGmAoF4AaABAg.Ad0w28xwvWEAdBmiqebcJ8",
+    "UgyG33tqG57-zkcBQ7R4AaABAg",
+    "UgzkCJjyJp6bAzjf9ft4AaABAg.AdBDaQSpN7NAdBn8i41avo"
+   ],
+   "cats": [
+    "팬덤비하"
+   ]
+  },
+  {
+   "acc": "88c127d00e",
+   "handle": "@II•••Il",
+   "count": 4,
+   "last": "2026-11-18 02:14",
+   "ids": [
+    "UgyOVFl7MQg2tpNCcsZ4AaABAg",
+    "UgzhEKiVvvs1LCRtm814AaABAg",
+    "UgztxJNyLBXGEnnGX6F4AaABAg",
+    "Ugzy7XArMD5y8lZg59d4AaABAg"
+   ],
+   "cats": [
+    "실력비하",
+    "팬덤비하"
+   ]
+  },
+  {
+   "acc": "3ad68536c4",
+   "handle": "@pe•••60",
+   "count": 4,
+   "last": "2026-11-23 20:54",
+   "ids": [
+    "UgwF3EqwSoNYn8lsCw14AaABAg",
+    "UgxpduWSFBZbRPL_qyN4AaABAg",
+    "UgyOQkIcXVurMA2-Uxl4AaABAg",
+    "Ugyu0z3s1eAFpk23H0N4AaABAg"
+   ],
+   "cats": [
+    "욕설/모욕"
+   ]
+  },
+  {
+   "acc": "74db673319",
+   "handle": "@하늘•••3x",
+   "count": 4,
+   "last": "2026-11-28 12:35",
+   "ids": [
+    "UgxFTF8vdRk1rtHtWNt4AaABAg.AdacJnanN6-AdjoDlYIsup",
+    "UgxoCkRrC-MGKVCfLqJ4AaABAg.Ad_qyCQ_oyXAdaRRHO_8F0",
+    "Ugz9Z0DLIKEemJKjAJx4AaABAg.AdffUvivel7Adib1rdH2JJ",
+    "UgzJZ5-8VO8-BxOZVld4AaABAg.AdjjKyn44VQAdjmG2OZjpt"
+   ],
+   "cats": [
+    "실력비하"
+   ]
+  },
+  {
+   "acc": "7a3206e260",
+   "handle": "@Wu•••Yu",
+   "count": 4,
+   "last": "2026-11-28 15:00",
+   "ids": [
+    "Ugwuum6qqUZyxxGN4HN4AaABAg",
+    "UgxnZ_uQBlIhmni9VwZ4AaABAg",
+    "Ugy1duKOCiFaV81oGgJ4AaABAg",
+    "UgzLJgmbkpaQyjduSmh4AaABAg"
+   ],
+   "cats": [
+    "실력비하",
+    "욕설/모욕",
+    "팬덤비하"
+   ]
+  },
+  {
+   "acc": "c012ef253b",
+   "handle": "@wh•••er",
+   "count": 4,
+   "last": "2026-11-29 22:23",
+   "ids": [
+    "UgwcO8-QxwWx6VIyQpt4AaABAg",
+    "UgwgSt0dI0DGoLS3nEh4AaABAg",
+    "UgxE_nZ0ReutPRRYTuV4AaABAg",
+    "Ugy0WkPt8j2r_p9mh5x4AaABAg"
+   ],
+   "cats": [
+    "팬덤비하"
+   ]
+  },
+  {
+   "acc": "4aca85cfce",
+   "handle": "@js•••1q",
+   "count": 4,
+   "last": "2026-11-30 02:13",
+   "ids": [
+    "Ugw5J583aIirKiglMGl4AaABAg",
+    "Ugx10WHhRu9ZPBcYDpV4AaABAg",
+    "UgxsYPOSkG7pLb4CthR4AaABAg",
+    "Ugy_-JSXKXqf8IkHPRZ4AaABAg.AdlEgw0MZZtAdlWVZ_8YsM"
+   ],
+   "cats": [
+    "실력비하",
+    "인신공격/조롱",
+    "팬덤비하"
+   ]
+  },
+  {
+   "acc": "fc37459d36",
+   "handle": "@서•••",
+   "count": 3,
+   "last": "2026-11-10 17:24",
+   "ids": [
+    "UgxDoPyr2FRUNYjifsF4AaABAg.Ad0Bjid0Pt5Ad0gLz7x0ol",
+    "UgxywYuVTTzmKnacx8B4AaABAg.Ad0BuyqHW38Ad0mW3OYweW",
+    "UgxywYuVTTzmKnacx8B4AaABAg.Ad0BuyqHW38Ad0z1KX6YWf"
+   ],
+   "cats": [
+    "팬덤비하",
+    "인신공격/조롱"
+   ]
+  },
+  {
+   "acc": "a3a523360e",
+   "handle": "@마라•••엽떧",
+   "count": 3,
+   "last": "2026-11-11 21:10",
+   "ids": [
+    "UgxywYuVTTzmKnacx8B4AaABAg.Ad0BuyqHW38Ad10fxKrghM",
+    "UgxywYuVTTzmKnacx8B4AaABAg.Ad0BuyqHW38Ad3w9YH7LC_",
+    "UgxywYuVTTzmKnacx8B4AaABAg.Ad0BuyqHW38Ad3xgIVJ7yR"
+   ],
+   "cats": [
+    "실력비하",
+    "인신공격/조롱"
+   ]
+  },
+  {
+   "acc": "2f39cc1999",
+   "handle": "@ju•••24",
+   "count": 3,
+   "last": "2026-11-19 16:17",
+   "ids": [
+    "UgwItzxVLld3PIHYry94AaABAg.Ad0EVlTz1AOAd6sIxvYePo",
+    "UgwItzxVLld3PIHYry94AaABAg.Ad0EVlTz1AOAdO1VUp9QwL",
+    "UgyzkIaJE_y1K4qnKDR4AaABAg.Ad16Pw0JfTBAdO09TUtp2d"
+   ],
+   "cats": [
+    "팬덤비하",
+    "돌려까기"
+   ]
+  },
+  {
+   "acc": "3b47ca7428",
+   "handle": "@Ff•••i1",
+   "count": 3,
+   "last": "2026-11-21 14:33",
+   "ids": [
+    "Ugx1T-BTPXE7mro3tZ14AaABAg.Ad0C8e275T6AdSzODY4LDe",
+    "Ugxo5dNy_pln6_Wix7p4AaABAg.Ad8nlGdvG2LAdSz9k_Gk3L",
+    "Ugzj2mCQPee6bT9i2CV4AaABAg.Ad5nlm-hJ3gAdT-6VzrheS"
+   ],
+   "cats": [
+    "팬덤비하"
+   ]
+  },
+  {
+   "acc": "e023d978e1",
+   "handle": "@dh•••ie",
+   "count": 3,
+   "last": "2026-11-25 03:30",
+   "ids": [
+    "UgxCAYkJvNjn-iZkJ_V4AaABAg.Ad_nNZCWQy2Adb6I7qupKv",
+    "UgzqMToYe6h85kJbHFV4AaABAg.Ad0-un0WEqzAd0rGxANHBD",
+    "UgzvDZfB6wiat2tWZRV4AaABAg.Ad_VNkjDA1mAdb6S0bJio-"
+   ],
+   "cats": [
+    "실력비하",
+    "기타",
+    "팬덤비하"
+   ]
+  },
+  {
+   "acc": "3559b4266b",
+   "handle": "@eh•••2v",
+   "count": 3,
+   "last": "2026-11-25 06:32",
+   "ids": [
+    "UgwA4d17e8yeuzGmAoF4AaABAg.Ad0w28xwvWEAd0y61AgqM9",
+    "UgySHDSyAKfcGjmm_eB4AaABAg.Ad0xTV5OnxGAd0yqtBrITi",
+    "UgyzkIaJE_y1K4qnKDR4AaABAg.Ad16Pw0JfTBAdbRHGSyf1o"
+   ],
+   "cats": [
+    "팬덤비하"
+   ]
+  },
+  {
+   "acc": "cd99365e7f",
+   "handle": "@Li•••1t",
+   "count": 3,
+   "last": "2026-11-25 17:15",
+   "ids": [
+    "Ugx3AkGWEOqXU255HOJ4AaABAg",
+    "UgyCI_A3HV1VUvN9Oxh4AaABAg.AdYbq3OTV5kAdYs4RPoJS9",
+    "UgyWmk9iYDlLW1As-qR4AaABAg.AdYd9NiKrKRAdYp_MZ1qZt"
+   ],
+   "cats": [
+    "팬덤비하",
+    "인신공격/조롱"
+   ]
   }
  ]
 }

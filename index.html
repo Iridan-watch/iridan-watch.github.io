@@ -184,6 +184,17 @@
   .ttable th, .ttable td { text-align: right; padding: 4px 6px; border-bottom: 1px solid var(--line); white-space: nowrap; }
   .ttable th:first-child, .ttable td:first-child { text-align: left; }
   .twrap { max-height: 280px; overflow: auto; }
+  .acc { border-radius: 10px; background: var(--bg); padding: 10px 12px; margin-bottom: 6px; }
+  .acc-h { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .acc-h .h { font-weight: 700; font-size: 14.5px; }
+  .acc-h .cnt { background: var(--s3); color: #fff; border-radius: 999px; padding: 1px 9px; font-size: 12.5px; font-weight: 700; }
+  .acc-h .m { color: var(--muted); font-size: 12.5px; }
+  .acc-h .sp { margin-left: auto; display: flex; gap: 6px; flex-wrap: wrap; }
+  .acc-list { margin-top: 8px; display: grid; gap: 6px; }
+  .acc-it { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; display: grid; gap: 4px; }
+  .acc-it .t { font-size: 14px; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .acc-it .m { font-size: 12px; color: var(--muted); }
+  .acc-it .b { display: flex; gap: 6px; flex-wrap: wrap; }
   footer { margin-top: 36px; font-size: 13px; color: var(--muted); }
 </style>
 </head>
@@ -226,6 +237,13 @@
       <button class="btn primary" id="submitBtn">수집 요청</button>
     </div>
     <p class="msg" id="submitMsg"></p>
+  </section>
+
+  <section class="box" id="repBox" hidden>
+    <h2>반복 악플 계정 <span id="repCount" style="color:var(--muted);font-weight:400"></span></h2>
+    <p class="sub" id="repRule"></p>
+    <div id="repList"></div>
+    <button class="btn" id="repMore" hidden style="margin-top:4px"></button>
   </section>
 
   <section class="box" id="vbox" hidden>
@@ -806,6 +824,80 @@
     toast(`${rows.length}건을 엑셀 파일로 받았어요.`);
   });
 
+  // ---- 반복 악플 계정 (아이디는 일부만 표시) ----
+  let repAll = false;
+  const repOpen = new Set();
+  function renderRepeat() {
+    const byId = new Map(data.items.map((it) => [it.id, it]));
+    const accs = (data.repeat_accounts || []).map((a) => ({ ...a, items: a.ids.map((i) => byId.get(i)).filter((it) => it && !hidden[it.id]) }))
+      .filter((a) => a.items.length >= ((data.repeat_rule || {}).min || 3));
+    if (!accs.length) { $("repBox").hidden = true; return; }
+    $("repBox").hidden = false;
+    $("repCount").textContent = `${fmt(accs.length)}개`;
+    $("repRule").textContent = `같은 계정이 ‘확실’ 판정 악플을 ${(data.repeat_rule || {}).min || 3}번 이상 단 경우예요. 오판을 막으려고 아이디는 일부만 보여 드리고, 제보 창에서 한 건씩 전체 아이디를 확인할 수 있어요.`;
+    const list = repAll ? accs : accs.slice(0, 5);
+    $("repMore").hidden = accs.length <= 5;
+    $("repMore").textContent = repAll ? "접기" : `전체 ${fmt(accs.length)}개 보기`;
+    $("repList").innerHTML = list.map((a) => {
+      const open = repOpen.has(a.acc);
+      const items = [...a.items].sort((x, y) => y.posted.localeCompare(x.posted));
+      return `<div class="acc" data-acc="${esc(a.acc)}">
+        <div class="acc-h">
+          <span class="h">${esc(a.handle)}</span><span class="cnt">${fmt(items.length)}건</span>
+          <span class="m">${esc(a.cats.join(" · "))} · 최근 ${esc((a.last || "").slice(0, 10))}</span>
+          <span class="sp">
+            <button class="btn" data-acc-act="toggle">${open ? "접기" : `댓글 ${fmt(items.length)}개 보기`}</button>
+            <button class="btn primary" data-acc-act="bundle">📮 이 계정 ${fmt(items.length)}건 묶어서 제보</button>
+          </span>
+        </div>
+        ${open ? `<div class="acc-list">${items.map((it) => `
+          <div class="acc-it" data-id="${esc(it.id)}">
+            <div class="t">${esc(it.text)}</div>
+            <div class="m">${esc(it.posted)} · ${esc(it.category)} · 📺 ${esc(it.video)}</div>
+            <div class="b">
+              <a class="btn" href="${esc(it.link)}" target="_blank" rel="noopener noreferrer">YouTube에서 신고하기 ↗</a>
+              <button class="btn" data-acc-act="report">📮 제보하기</button>
+            </div>
+          </div>`).join("")}</div>` : ""}
+      </div>`;
+    }).join("");
+    window._accs = accs;
+  }
+  $("repMore").addEventListener("click", () => { repAll = !repAll; renderRepeat(); });
+  $("repList").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-acc-act]"); if (!b) return;
+    const accId = b.closest(".acc").dataset.acc;
+    const a = (window._accs || []).find((x) => x.acc === accId); if (!a) return;
+    if (b.dataset.accAct === "toggle") { repOpen.has(accId) ? repOpen.delete(accId) : repOpen.add(accId); renderRepeat(); }
+    else if (b.dataset.accAct === "report") { const it = data.items.find((x) => x.id === b.closest(".acc-it").dataset.id); if (it) openReport(it); }
+    else openAccountBundle(a.items);
+  });
+  // 같은 계정의 여러 댓글을 제보 한 건으로 (영상이 달라도 됨)
+  function openAccountBundle(items) {
+    items = [...items].sort((a, b) => a.posted.localeCompare(b.posted));
+    const arts = [...new Set(items.map((x) => x.artist || "리센느"))];
+    const artist = arts.length === 1 ? arts[0] : "리센느";
+    const cats = [...new Set(items.map((x) => x.category))];
+    const last = items[items.length - 1].posted.slice(0, 10);
+    const title = `[유튜브] 동일 계정의 반복 악성 댓글 ${items.length}건 제보 (${cats.slice(0, 3).join(", ")}${cats.length > 3 ? " 등" : ""})`;
+    const body = [
+      `한 계정이 여러 영상에 걸쳐 ${artist}를 겨냥한 악성 댓글을 ${items.length}번 반복해서 작성해 제보합니다.`,
+      "",
+      ...items.map((x, i) => [`[${i + 1}] ${x.posted} · ${x.category}`, x.text, `영상: ${x.video}`, `댓글 링크: ${x.link}`, ""].join("\n")),
+    ].join("\n").trim();
+    showForm([
+      ["아티스트", { pick: artist, hint2: arts.length > 1 ? `여러 멤버(${arts.join(", ")})를 겨냥해 ‘리센느’로 골랐어요.` : "" }],
+      ["신고 유형", { pick: "아티스트 명예훼손" }],
+      ["제목", { copy: title }],
+      ["신고 내용", { copy: body, long: true }],
+      ["게시 플랫폼", { pick: "유튜브" }],
+      ["게시물 URL", { copy: items[items.length - 1].link, hint: "칸이 하나라 가장 최근 댓글 링크를 넣고, 나머지 링크는 신고 내용에 들어 있어요." }],
+      ["게시 일자", { copy: last, hint: "가장 최근 댓글 날짜예요. 달력에서 이 날짜를 고르세요." }],
+      ["게시물 작성자", { author: items.map((x) => x.id) }],
+      ["첨부 자료", { note: "파일 칸이 3개라 댓글 여러 개를 이어 붙인 캡처로 올려 주세요. 같은 계정이라는 게 보이도록 아이디가 함께 나오게 찍어 주세요." }],
+    ], items[items.length - 1].link, `같은 계정 묶어서 제보 · ${items.length}건`);
+  }
+
   // ---- 의심 영상 ----
   let vAll = false;
   function renderVideos() {
@@ -914,6 +1006,7 @@
       if (!api) { $("reportedTab").hidden = true; $("reactHelp").hidden = true; $("hideDone").parentElement.hidden = true; $("onlyPending").parentElement.hidden = true; }
       else { $("admin").hidden = false; $("submitBox").hidden = false; }
       renderVideos();
+      renderRepeat();
       if ((d.trend || []).length) { $("trendBox").hidden = false; drawTrend(); }
       $("updated").textContent = `${d.since} 이후 업로드된 영상 기준 · 마지막 갱신 ${d.updated_at} (KST)`;
       $("stats").innerHTML = [
@@ -942,6 +1035,7 @@
       [...new Set(d.items.map((i) => i.category))].sort().forEach((c) =>
         $("cat").insertAdjacentHTML("beforeend", `<option>${esc(c)}</option>`));
       await loadState();
+      renderRepeat();
       render();
     })
     .catch(() => { $("updated").textContent = "데이터를 불러오지 못했어요. 잠시 후 다시 시도해 주세요."; });
