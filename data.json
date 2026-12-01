@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-01 13:05",
+ "updated_at": "2026-12-01 15:24",
  "since": "2026-11-22",
  "api": "https://iridan-watch-api.dstorage-dev.workers.dev",
  "videos_tracked": 2280,
@@ -1365,18 +1365,18 @@
  "themes_7d": [
   {
    "theme": "팬덤 비하",
-   "count": 286,
-   "indirect": 151
-  },
-  {
-   "theme": "외모 조롱",
-   "count": 178,
-   "indirect": 81
+   "count": 284,
+   "indirect": 150
   },
   {
    "theme": "태도 비하",
    "count": 177,
    "indirect": 91
+  },
+  {
+   "theme": "외모 조롱",
+   "count": 177,
+   "indirect": 81
   },
   {
    "theme": "원이 춤 실력",
@@ -1395,28 +1395,28 @@
   },
   {
    "theme": "노래 실력 부족",
-   "count": 93,
-   "indirect": 45
+   "count": 91,
+   "indirect": 44
   },
   {
    "theme": "원이 조롱",
-   "count": 77,
-   "indirect": 36
+   "count": 76,
+   "indirect": 35
   },
   {
    "theme": "부정적 전망",
-   "count": 75,
-   "indirect": 58
+   "count": 74,
+   "indirect": 57
   },
   {
    "theme": "춤 실력 조롱",
-   "count": 70,
-   "indirect": 40
+   "count": 69,
+   "indirect": 39
   },
   {
    "theme": "올려치기 반감",
-   "count": 62,
-   "indirect": 48
+   "count": 61,
+   "indirect": 47
   },
   {
    "theme": "라이브 논란",
@@ -8006,26 +8006,6 @@
    "video": "결국 연예대상 MC 꿰찬 리센느 미나미",
    "channel": "리썰냥",
    "link": "https://www.youtube.com/watch?v=RJO4m0SI4Gw&lc=UgwWAbPjOeLJOYhMOnV4AaABAg.Adex6S0Iwi8Adf1sHFUkqa"
-  },
-  {
-   "id": "Ugwmwj0iiYfkWEKUKkN4AaABAg",
-   "vid": "NVSFP09LsQw",
-   "deleted": true,
-   "posted": "2026-11-26 15:55",
-   "found": "2026-11-26 20:37",
-   "confidence": "확실",
-   "severity": 2,
-   "kind": "직접 비하",
-   "category": "외모비하",
-   "target": "멤버",
-   "theme": "외모 조롱",
-   "artist": "리브",
-   "implied": "리브는 지금 광대뼈가 튀어나와 가수 장혜진을 닮았고 예전보다 못생겨졌다",
-   "reason": "리브의 얼굴 특징을 들어 다른 사람과 닮았다고 하며 외모를 깎아내렸다.",
-   "text": "리브는 모나리브 때가 가장 이쁨 지금은 광대뼈가 너무 튀나와서 가수 장혜진 닮음",
-   "video": "다시 한번 보고 싶다는 찐경은 근황 #리센느",
-   "channel": "짧은 이슈",
-   "link": "https://www.youtube.com/watch?v=NVSFP09LsQw&lc=Ugwmwj0iiYfkWEKUKkN4AaABAg"
   },
   {
    "id": "UgzoWYruRSFR_RfgCo54AaABAg",
