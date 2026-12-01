@@ -516,6 +516,7 @@
   // ---- 악플 추이 차트 (SVG, 단일 축) ----
   const ARTIST_COLORS = ["--s1", "--s2", "--s3c", "--s4", "--s5", "--s6"]; // 리센느, 원이, 리브, 미나미, 메이, 제나 (고정 순서)
   let trendView = "total";
+  let trendInfo = null;
   function trendSeries() {
     const t = data.trend || [];
     if (trendView === "total")
@@ -527,6 +528,7 @@
   function drawTrend() {
     const box = $("chart"); if (!box || !(data.trend || []).length) return;
     const S = trendSeries(), rows = S.rows, n = rows.length;
+    trendInfo = null;
     const W = Math.max(320, box.clientWidth || 800), H = 220, m = { l: 34, r: 10, t: 10, b: 24 };
     const iw = W - m.l - m.r, ih = H - m.t - m.b, step = iw / n;
     const val = (r, k) => r[k] || 0;
@@ -566,12 +568,30 @@
         return `<polyline points="${pts}" fill="none" stroke="var(${c})" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`;
       }).join("");
     }
+    // 추세선: 날짜별 악플 합계의 선형 회귀 (오늘은 하루가 덜 끝나 계산에서 뺌)
+    if (S.kind === "stack" && n >= 3) {
+      const today = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
+      const pts = rows.map((r, i) => [i, S.keys.reduce((a, [k]) => a + val(r, k), 0), r.date])
+        .filter(([, , d]) => d !== today).map(([i, v]) => [i, v]);
+      if (pts.length >= 3) {
+        const mx = pts.reduce((a, [x]) => a + x, 0) / pts.length, my = pts.reduce((a, [, v]) => a + v, 0) / pts.length;
+        const sxx = pts.reduce((a, [x]) => a + (x - mx) ** 2, 0);
+        const slope = sxx ? pts.reduce((a, [x, v]) => a + (x - mx) * (v - my), 0) / sxx : 0;
+        const at = (i) => Math.max(0, Math.min(top, my + slope * (i - mx)));
+        const x0 = 0, x1 = pts[pts.length - 1][0];
+        const cx = (i) => m.l + step * i + step / 2;
+        g += `<line x1="${cx(x0)}" y1="${y(at(x0))}" x2="${cx(x1)}" y2="${y(at(x1))}" stroke="var(--ink)" stroke-width="2"
+                stroke-dasharray="6 4" stroke-linecap="round" opacity=".75"/>`;
+        trendInfo = { slope, days: pts.length };
+      }
+    }
     g += `<line id="xhair" x1="0" x2="0" y1="${m.t}" y2="${m.t + ih}" stroke="var(--axis)" stroke-width="1" stroke-dasharray="3 3" visibility="hidden"/>`;
     g += `<g id="hoverDots"></g>`;
     g += rows.map((r, i) => `<rect class="hit" data-i="${i}" x="${m.l + step * i}" y="${m.t}" width="${step}" height="${ih}" fill="transparent"/>`).join("");
     box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="일별 악플 추이">${g}</svg>`;
     $("trendLegend").innerHTML = S.keys.map(([, lab, c]) =>
-      `<span><i class="${S.kind === "line" ? "line" : ""}" style="background:var(${c})"></i>${esc(lab)}</span>`).join("");
+      `<span><i class="${S.kind === "line" ? "line" : ""}" style="background:var(${c})"></i>${esc(lab)}</span>`).join("") +
+      (S.kind === "stack" && trendInfo ? `<span><i class="line" style="background:repeating-linear-gradient(90deg,var(--ink) 0 5px,transparent 5px 8px);opacity:.75"></i>추세선 (하루 ${trendInfo.slope >= 0 ? "+" : "−"}${fmt(Math.abs(Math.round(trendInfo.slope)))}건 · 오늘 제외)</span>` : "");
     const svg = box.querySelector("svg");
     const showTip = (i) => {
       const r = rows[i], cx = m.l + step * i + step / 2;
