@@ -1,21 +1,131 @@
 {
- "updated_at": "2026-12-01 08:42",
+ "updated_at": "2026-12-01 09:20",
  "since": "2026-11-22",
  "api": "https://iridan-watch-api.dstorage-dev.workers.dev",
- "videos_tracked": 2242,
- "comments_collected": 91826,
- "comments_checked": 91826,
+ "videos_tracked": 2247,
+ "comments_collected": 91978,
+ "comments_checked": 91978,
  "videos_flagged": [
   {
    "video_id": "0GThFZiLjMs",
    "title": "리센느가 올린 13초 영상 하나로… 빚 5억 남기고 해체했던 선배 베스티가 13년 만에 재결합·미국 빌보드까지 뚫은 소름 돋는 실화",
    "channel": "포커스돌",
    "toxic": 4,
-   "total": 22,
-   "ratio": 0.1818,
+   "total": 24,
+   "ratio": 0.1667,
    "submitted": false,
-   "last": "2026-12-01 08:42",
+   "last": "2026-12-01 09:20",
    "link": "https://www.youtube.com/watch?v=0GThFZiLjMs"
+  },
+  {
+   "video_id": "6QGMgRoo33o",
+   "title": "리센느가 1박2일에 나간 진짜 이유",
+   "channel": "이거볼레옹",
+   "toxic": 17,
+   "total": 195,
+   "ratio": 0.0872,
+   "submitted": false,
+   "last": "2026-12-01 09:20",
+   "link": "https://www.youtube.com/watch?v=6QGMgRoo33o"
+  },
+  {
+   "video_id": "HPbP-F7LQro",
+   "title": "리센느가 주택가에서 조용해달라 하자 리마인들이 보인 행동",
+   "channel": "돌픽갤러리",
+   "toxic": 9,
+   "total": 107,
+   "ratio": 0.0841,
+   "submitted": false,
+   "last": "2026-12-01 09:20",
+   "link": "https://www.youtube.com/watch?v=HPbP-F7LQro"
+  },
+  {
+   "video_id": "MxoYvmYM8Kk",
+   "title": "팀폰 1대 쓰던 리센느가 갤럭시 모델이 된 진짜 이유",
+   "channel": "무대뒤기록",
+   "toxic": 6,
+   "total": 89,
+   "ratio": 0.0674,
+   "submitted": false,
+   "last": "2026-12-01 09:20",
+   "link": "https://www.youtube.com/watch?v=MxoYvmYM8Kk"
+  },
+  {
+   "video_id": "Q-oPSoIlsIQ",
+   "title": "신인 아이돌 순위가 왜이래? ㄷㄷㄷ#리센느rescene",
+   "channel": "스타최고",
+   "toxic": 24,
+   "total": 346,
+   "ratio": 0.0694,
+   "submitted": false,
+   "last": "2026-12-01 09:20",
+   "link": "https://www.youtube.com/watch?v=Q-oPSoIlsIQ"
+  },
+  {
+   "video_id": "XLArgte8iNI",
+   "title": "한국 4개 도시 모셔간 리센느, 빅뱅 대성 한마디에 일본 지바현청이 직접 답했다",
+   "channel": "셀럽로그",
+   "toxic": 9,
+   "total": 140,
+   "ratio": 0.0643,
+   "submitted": false,
+   "last": "2026-12-01 09:20",
+   "link": "https://www.youtube.com/watch?v=XLArgte8iNI"
+  },
+  {
+   "video_id": "ZBKD8G1KCY0",
+   "title": "日本の名曲を韓国トップ歌手が歌ったら…テヨンの晩餐歌MVにはまさかのリセンヌ #JPOPリメイク #晩餐歌 #shorts",
+   "channel": "K-POP物語",
+   "toxic": 3,
+   "total": 11,
+   "ratio": 0.2727,
+   "submitted": false,
+   "last": "2026-12-01 09:20",
+   "link": "https://www.youtube.com/watch?v=ZBKD8G1KCY0"
+  },
+  {
+   "video_id": "fZLroYH_QqM",
+   "title": "리센느 원이 15세--23세 파묘 영상 #리센느 #RESCENE",
+   "channel": "썰로 푸는 리센느",
+   "toxic": 6,
+   "total": 42,
+   "ratio": 0.1429,
+   "submitted": false,
+   "last": "2026-12-01 09:20",
+   "link": "https://www.youtube.com/watch?v=fZLroYH_QqM"
+  },
+  {
+   "video_id": "hwLTie0Bp88",
+   "title": "\"광고 줄 맛 나네\" 선물 폰 열심히 써준 리센느, 결국 삼성을 움직였다… 아이폰 갈아타는 스타들과 달랐던 비결",
+   "channel": "셀럽인생",
+   "toxic": 18,
+   "total": 272,
+   "ratio": 0.0662,
+   "submitted": false,
+   "last": "2026-12-01 09:20",
+   "link": "https://www.youtube.com/watch?v=hwLTie0Bp88"
+  },
+  {
+   "video_id": "jwfDBhZwLt8",
+   "title": "위계질서 칼같은 이미남ㅋㅋ #리센느",
+   "channel": "리센느좋아",
+   "toxic": 3,
+   "total": 57,
+   "ratio": 0.0526,
+   "submitted": false,
+   "last": "2026-12-01 09:20",
+   "link": "https://www.youtube.com/watch?v=jwfDBhZwLt8"
+  },
+  {
+   "video_id": "sGeis1ljlWw",
+   "title": "리센느 원이 새벽 먹방, 100만 뷰 터졌다 / YTN star",
+   "channel": "YTN star",
+   "toxic": 19,
+   "total": 346,
+   "ratio": 0.0549,
+   "submitted": false,
+   "last": "2026-12-01 09:20",
+   "link": "https://www.youtube.com/watch?v=sGeis1ljlWw"
   },
   {
    "video_id": "2dKquinaIkc",
@@ -27,17 +137,6 @@
    "submitted": false,
    "last": "2026-12-01 08:42",
    "link": "https://www.youtube.com/watch?v=2dKquinaIkc"
-  },
-  {
-   "video_id": "6QGMgRoo33o",
-   "title": "리센느가 1박2일에 나간 진짜 이유",
-   "channel": "이거볼레옹",
-   "toxic": 17,
-   "total": 194,
-   "ratio": 0.0876,
-   "submitted": false,
-   "last": "2026-12-01 08:42",
-   "link": "https://www.youtube.com/watch?v=6QGMgRoo33o"
   },
   {
    "video_id": "7Ft-TOzSJQc",
@@ -73,17 +172,6 @@
    "link": "https://www.youtube.com/watch?v=BgRr_rFhXP0"
   },
   {
-   "video_id": "HPbP-F7LQro",
-   "title": "리센느가 주택가에서 조용해달라 하자 리마인들이 보인 행동",
-   "channel": "돌픽갤러리",
-   "toxic": 9,
-   "total": 106,
-   "ratio": 0.0849,
-   "submitted": false,
-   "last": "2026-12-01 08:42",
-   "link": "https://www.youtube.com/watch?v=HPbP-F7LQro"
-  },
-  {
    "video_id": "Ib_1-73u7YU",
    "title": "이번 노래, 리센느답지 않습니다 (With 녹음실 보컬분석)",
    "channel": "노래 쉽게 알려주는 오보컬",
@@ -106,17 +194,6 @@
    "link": "https://www.youtube.com/watch?v=MUiYJbQykIk"
   },
   {
-   "video_id": "MxoYvmYM8Kk",
-   "title": "팀폰 1대 쓰던 리센느가 갤럭시 모델이 된 진짜 이유",
-   "channel": "무대뒤기록",
-   "toxic": 6,
-   "total": 87,
-   "ratio": 0.069,
-   "submitted": false,
-   "last": "2026-12-01 08:42",
-   "link": "https://www.youtube.com/watch?v=MxoYvmYM8Kk"
-  },
-  {
    "video_id": "NVSFP09LsQw",
    "title": "다시 한번 보고 싶다는 찐경은 근황 #리센느",
    "channel": "짧은 이슈",
@@ -126,17 +203,6 @@
    "submitted": false,
    "last": "2026-12-01 08:42",
    "link": "https://www.youtube.com/watch?v=NVSFP09LsQw"
-  },
-  {
-   "video_id": "Q-oPSoIlsIQ",
-   "title": "신인 아이돌 순위가 왜이래? ㄷㄷㄷ#리센느rescene",
-   "channel": "스타최고",
-   "toxic": 24,
-   "total": 343,
-   "ratio": 0.07,
-   "submitted": false,
-   "last": "2026-12-01 08:42",
-   "link": "https://www.youtube.com/watch?v=Q-oPSoIlsIQ"
   },
   {
    "video_id": "RNPLEDEfpSs",
@@ -205,17 +271,6 @@
    "link": "https://www.youtube.com/watch?v=X-snr-HSzAk"
   },
   {
-   "video_id": "XLArgte8iNI",
-   "title": "한국 4개 도시 모셔간 리센느, 빅뱅 대성 한마디에 일본 지바현청이 직접 답했다",
-   "channel": "셀럽로그",
-   "toxic": 9,
-   "total": 139,
-   "ratio": 0.0647,
-   "submitted": false,
-   "last": "2026-12-01 08:42",
-   "link": "https://www.youtube.com/watch?v=XLArgte8iNI"
-  },
-  {
    "video_id": "YtVjkgHdhc4",
    "title": "데뷔 전 리브 진경은 시절 영상! 댄스 버스킹 'fromis_9 - DM' #리센느 #RESCENE",
    "channel": "쩔지",
@@ -225,17 +280,6 @@
    "submitted": false,
    "last": "2026-12-01 08:42",
    "link": "https://www.youtube.com/watch?v=YtVjkgHdhc4"
-  },
-  {
-   "video_id": "ZBKD8G1KCY0",
-   "title": "日本の名曲を韓国トップ歌手が歌ったら…テヨンの晩餐歌MVにはまさかのリセンヌ #JPOPリメイク #晩餐歌 #shorts",
-   "channel": "K-POP物語",
-   "toxic": 3,
-   "total": 10,
-   "ratio": 0.3,
-   "submitted": false,
-   "last": "2026-12-01 08:42",
-   "link": "https://www.youtube.com/watch?v=ZBKD8G1KCY0"
   },
   {
    "video_id": "ZfXkw831PqE",
@@ -315,17 +359,6 @@
    "link": "https://www.youtube.com/watch?v=dBSqMhin0lg"
   },
   {
-   "video_id": "hwLTie0Bp88",
-   "title": "\"광고 줄 맛 나네\" 선물 폰 열심히 써준 리센느, 결국 삼성을 움직였다… 아이폰 갈아타는 스타들과 달랐던 비결",
-   "channel": "셀럽인생",
-   "toxic": 18,
-   "total": 269,
-   "ratio": 0.0669,
-   "submitted": false,
-   "last": "2026-12-01 08:42",
-   "link": "https://www.youtube.com/watch?v=hwLTie0Bp88"
-  },
-  {
    "video_id": "mAuvFlfS9y8",
    "title": "원이 한마디에 미나미가 보인 반응",
    "channel": "러블리타임",
@@ -346,17 +379,6 @@
    "submitted": false,
    "last": "2026-12-01 08:42",
    "link": "https://www.youtube.com/watch?v=rY6T4zNgYTc"
-  },
-  {
-   "video_id": "sGeis1ljlWw",
-   "title": "리센느 원이 새벽 먹방, 100만 뷰 터졌다 / YTN star",
-   "channel": "YTN star",
-   "toxic": 19,
-   "total": 343,
-   "ratio": 0.0554,
-   "submitted": false,
-   "last": "2026-12-01 08:42",
-   "link": "https://www.youtube.com/watch?v=sGeis1ljlWw"
   },
   {
    "video_id": "tD9QI7FdxEs",
@@ -445,17 +467,6 @@
    "submitted": false,
    "last": "2026-12-01 04:33",
    "link": "https://www.youtube.com/watch?v=bUgCQ7wMp3I"
-  },
-  {
-   "video_id": "fZLroYH_QqM",
-   "title": "리센느 원이 15세--23세 파묘 영상 #리센느 #RESCENE",
-   "channel": "썰로 푸는 리센느",
-   "toxic": 6,
-   "total": 40,
-   "ratio": 0.15,
-   "submitted": false,
-   "last": "2026-12-01 04:33",
-   "link": "https://www.youtube.com/watch?v=fZLroYH_QqM"
   },
   {
    "video_id": "jOuwA-ogec8",
@@ -786,17 +797,6 @@
    "submitted": false,
    "last": "2026-11-30 20:37",
    "link": "https://www.youtube.com/watch?v=hjAoZHzYOBw"
-  },
-  {
-   "video_id": "jwfDBhZwLt8",
-   "title": "위계질서 칼같은 이미남ㅋㅋ #리센느",
-   "channel": "리센느좋아",
-   "toxic": 3,
-   "total": 56,
-   "ratio": 0.0536,
-   "submitted": false,
-   "last": "2026-11-30 20:37",
-   "link": "https://www.youtube.com/watch?v=jwfDBhZwLt8"
   },
   {
    "video_id": "qu1qE_Z0jdk",
@@ -1202,8 +1202,8 @@
  "themes_7d": [
   {
    "theme": "팬덤 비하",
-   "count": 287,
-   "indirect": 151
+   "count": 288,
+   "indirect": 152
   },
   {
    "theme": "외모 조롱",
@@ -1217,8 +1217,8 @@
   },
   {
    "theme": "인기 조롱",
-   "count": 110,
-   "indirect": 83
+   "count": 111,
+   "indirect": 84
   },
   {
    "theme": "원이 춤 실력",
@@ -1247,7 +1247,7 @@
   },
   {
    "theme": "춤 실력 조롱",
-   "count": 70,
+   "count": 71,
    "indirect": 40
   },
   {
@@ -1264,8 +1264,8 @@
  "themes_all": [
   {
    "theme": "팬덤 비하",
-   "count": 709,
-   "indirect": 328
+   "count": 710,
+   "indirect": 329
   },
   {
    "theme": "노래 실력 부족",
@@ -1273,14 +1273,14 @@
    "indirect": 78
   },
   {
+   "theme": "인기 조롱",
+   "count": 186,
+   "indirect": 137
+  },
+  {
    "theme": "외모 조롱",
    "count": 186,
    "indirect": 84
-  },
-  {
-   "theme": "인기 조롱",
-   "count": 185,
-   "indirect": 136
   },
   {
    "theme": "태도 비하",
@@ -1318,9 +1318,9 @@
    "indirect": 38
   },
   {
-   "theme": "성적 조롱",
+   "theme": "춤 실력 조롱",
    "count": 73,
-   "indirect": 46
+   "indirect": 40
   }
  ],
  "items": [
@@ -1703,6 +1703,26 @@
    "video": "일간 1위를 하지 못하고 있다는 리센느 With",
    "channel": "돌바라기",
    "link": "https://www.youtube.com/watch?v=o9uosX58qGk&lc=UgxwAEHXGgaPE6wiHgF4AaABAg"
+  },
+  {
+   "id": "Ugxr4mSNdEven0oyGqh4AaABAg",
+   "vid": "2_Tjj2d0EnU",
+   "deleted": false,
+   "posted": "2026-12-01 08:50",
+   "found": "2026-12-01 09:20",
+   "confidence": "확실",
+   "severity": 2,
+   "kind": "직접 비하",
+   "category": "실력비하",
+   "target": "멤버",
+   "theme": "춤 실력 조롱",
+   "artist": "메이",
+   "implied": "메이는 춤을 춰도 학예회 수준이다",
+   "reason": "뭘 해도 학예회 같다며 메이의 퍼포먼스를 단정적으로 비하한다.",
+   "text": "메이는 뭘 해도 학예회 발표 같애..",
+   "video": "메이의 카리나 'Up' 챌린지 #랜덤플레이댄스 #리센느 #RESCENE",
+   "channel": "쩔지",
+   "link": "https://www.youtube.com/watch?v=2_Tjj2d0EnU&lc=Ugxr4mSNdEven0oyGqh4AaABAg"
   },
   {
    "id": "UgzQWI881Gwi0-tpuBx4AaABAg",
@@ -24385,6 +24405,46 @@
    "link": "https://www.youtube.com/watch?v=o9uosX58qGk&lc=UgxDoPyr2FRUNYjifsF4AaABAg"
   },
   {
+   "id": "Ugw9XijRj5WRIfTn9oR4AaABAg",
+   "vid": "7GPmmFcDSss",
+   "deleted": false,
+   "posted": "2026-12-01 09:07",
+   "found": "2026-12-01 09:20",
+   "confidence": "의심",
+   "severity": 1,
+   "kind": "돌려까기",
+   "category": "팬덤비하",
+   "target": "팬덤",
+   "theme": "팬덤 비하",
+   "artist": "리센느",
+   "implied": "리센느 팬덤은 아재들이다",
+   "reason": "'리마인 아재들'이라며 팬덤을 아재 팬덤으로 비꼴 소지가 있으나, 팬 사이 농담일 수도 있어 사람 확인이 필요하다.",
+   "text": "우리리마인아재들 노력많이하네ㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋ😂❤",
+   "video": "리센느가 말아주는 고전 애니. #rescene",
+   "channel": "수익창출없는채널",
+   "link": "https://www.youtube.com/watch?v=7GPmmFcDSss&lc=Ugw9XijRj5WRIfTn9oR4AaABAg"
+  },
+  {
+   "id": "UgyAERe5M2lAg6GSdx54AaABAg",
+   "vid": "rsVxK-MDc-o",
+   "deleted": false,
+   "posted": "2026-12-01 08:59",
+   "found": "2026-12-01 09:20",
+   "confidence": "의심",
+   "severity": 1,
+   "kind": "돌려까기",
+   "category": "돌려까기",
+   "target": "그룹 전체",
+   "theme": "인기 조롱",
+   "artist": "리센느",
+   "implied": "리센느는 전 세대에 인기가 없어 이재용 비위 맞추는 게 더 이득이다",
+   "reason": "대중적 인기가 부족해 스폰서 비위가 더 중요하다는 식으로 그룹의 인기를 깎아내린다.",
+   "text": "전세대를 아우르는 인기보다 이재용을 만족기키는개 더 이득일지도...",
+   "video": "리센느가 이재용을 흐뭇하게 만드는 생기는 일",
+   "channel": "미녀협회",
+   "link": "https://www.youtube.com/watch?v=rsVxK-MDc-o&lc=UgyAERe5M2lAg6GSdx54AaABAg"
+  },
+  {
    "id": "UgxPGRVVIdLC9qcYnPN4AaABAg",
    "vid": "bbgCfvt8mRM",
    "deleted": false,
@@ -31743,6 +31803,26 @@
    "video": "이정도면 세계정복하게 해줘라ㅋ #rescene # #리센느 #원이 #리브 #미나미 #메이 #제나",
    "channel": "프루스트",
    "link": "https://www.youtube.com/watch?v=8idx3rk8D_0&lc=UgySRrHOalbsUPVkn5B4AaABAg"
+  },
+  {
+   "id": "Ugw3WvdERz5sTahH50x4AaABAg",
+   "vid": "2c10SC3lAAg",
+   "deleted": false,
+   "posted": "2026-11-29 14:49",
+   "found": "2026-12-01 09:20",
+   "confidence": "의심",
+   "severity": 1,
+   "kind": "돌려까기",
+   "category": "허위사실/루머",
+   "target": "그룹 전체",
+   "theme": "언론플레이 루머",
+   "artist": "리센느",
+   "implied": "리센느의 골든디스크 라인업 합류는 삼성과 주최측의 연줄 때문이다",
+   "reason": "주최측과 삼성의 인맥을 근거로 라인업 합류가 실력이 아닌 뒷배 덕분이라는 인상을 준다.",
+   "text": "주최측이 중앙그룹이다\n중앙그룹 회장이 이재용 외삼춘이다. . 가만히 있어면 삼성이 아니지",
+   "video": "골든디스크 1차 라인업에 합류한 리센느 #리센느 #RESCENE",
+   "channel": "핫큐",
+   "link": "https://www.youtube.com/watch?v=2c10SC3lAAg&lc=Ugw3WvdERz5sTahH50x4AaABAg"
   },
   {
    "id": "UgzGPb0_KHij4KaIXut4AaABAg.AdjobNSAzXkAdmc54rGoMu",
