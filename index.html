@@ -533,8 +533,10 @@
     const maxV = Math.max(1, ...rows.map((r) => S.kind === "stack" ? S.keys.reduce((a, [k]) => a + val(r, k), 0)
                                                                     : Math.max(...S.keys.map(([k]) => val(r, k)))));
     const nice = (v) => { const p = Math.pow(10, Math.floor(Math.log10(v))); const f = v / p; return (f <= 1 ? 1 : f <= 2 ? 2 : f <= 5 ? 5 : 10) * p; };
-    const top = nice(maxV), y = (v) => m.t + ih - (v / top) * ih;
-    const ticks = [0, top / 2, top];
+    // 천장 = 최댓값 + 10% 여유 (둥근 수로 올리지 않아 그래프가 납작해지지 않게)
+    const top = Math.max(1, maxV * 1.1), y = (v) => m.t + ih - (v / top) * ih;
+    const tstep = nice(top / 4), ticks = [];
+    for (let t = 0; t <= top + 1e-9; t += tstep) ticks.push(t);
     let g = ticks.map((t) => `<line x1="${m.l}" x2="${W - m.r}" y1="${y(t)}" y2="${y(t)}" stroke="var(--grid)" stroke-width="1"/>
       <text x="${m.l - 6}" y="${y(t) + 4}" text-anchor="end">${fmt(t)}</text>`).join("");
     const every = Math.max(1, Math.ceil(n / Math.max(2, Math.floor(iw / 48)))); // 라벨 사이 최소 48px
