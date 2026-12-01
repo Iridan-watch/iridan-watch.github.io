@@ -279,7 +279,7 @@
     <p class="sub">제보 사이트 칸 순서 그대로예요. ‘선택’ 칸은 같은 항목을 고르고, 나머지는 [복사] 후 붙여 넣으세요.</p>
     <div id="rform"></div>
     <div class="acts">
-      <a class="btn" id="rOpenComment" target="_blank" rel="noopener noreferrer">① 원 댓글 열기 (캡처·작성자 확인)</a>
+      <a class="btn" id="rOpenComment" target="_blank" rel="noopener noreferrer">① 원 댓글 열기 (캡처용)</a>
       <a class="btn primary" href="https://themuze.kr/protect" target="_blank" rel="noopener noreferrer">② 제보 사이트 열기</a>
       <button class="btn" id="rClose" style="margin-left:auto">닫기</button>
     </div>
@@ -511,7 +511,7 @@
       ["게시 플랫폼", { pick: "유튜브" }],
       ["게시물 URL", { copy: it.link }],
       ["게시 일자", { copy: date, hint: "달력에서 이 날짜를 고르세요" }],
-      ["게시물 작성자", { note: "① 원 댓글을 열면 댓글 위에 보이는 닉네임(@로 시작)을 복사해 넣어 주세요." }],
+      ["게시물 작성자", { author: [it.id] }],
       ["첨부 자료", { note: "원 댓글 화면 캡처 — 캡처 날짜·댓글 내용·URL·작성자가 함께 보이게 찍어 주세요. 한 장에 안 담기면 여러 장으로." }],
     ];
     showForm(rows, it.link, "소속사 제보 양식에 옮기기");
@@ -523,6 +523,13 @@
       const req = lab === "첨부 자료" ? "" : "<i>•</i>";
       if (v.pick) return `<div class="frow"><div class="lab">${lab}${req}</div><div><div class="val pick">선택: <b>${esc(v.pick)}</b></div>${v.hint2 ? `<div class="msg">${esc(v.hint2)}</div>` : ""}</div><span></span></div>`;
       if (v.note) return `<div class="frow"><div class="lab">${lab}${req}</div><div class="val note">${esc(v.note)}</div><span></span></div>`;
+      if (v.author) {
+        const k = window._rcopy.push("") - 1;
+        authorJob = { ids: v.author, k };
+        return `<div class="frow"><div class="lab">${lab}${req}</div>
+          <div><div class="val" id="authorVal">작성자 불러오는 중…</div><div class="msg" id="authorMsg" style="margin-top:4px"></div></div>
+          <button class="btn copy" data-k="${k}" id="authorCopy" disabled>복사</button></div>`;
+      }
       const k = window._rcopy.push(v.copy) - 1;
       return `<div class="frow"><div class="lab">${lab}${req}</div>
         <div><div class="val ${v.long ? "long" : ""}">${esc(v.copy)}</div>${v.hint ? `<div class="msg" style="margin-top:4px">${esc(v.hint)}</div>` : ""}</div>
@@ -530,6 +537,42 @@
     }).join("");
     $("rOpenComment").href = firstLink;
     $("rmodal").hidden = false;
+    if (authorJob) loadAuthors(authorJob);
+  }
+  let authorJob = null;
+  const authorCache = {};
+  async function loadAuthors({ ids, k }) {
+    authorJob = null;
+    const fallback = "원 댓글을 열면 댓글 위에 보이는 닉네임(@로 시작)을 복사해 넣어 주세요.";
+    if (!api) { $("authorVal").textContent = fallback; $("authorVal").className = "val note"; return; }
+    const names = [], gone = [];
+    let failed = "";
+    for (let i = 0; i < ids.length; i++) {
+      if ($("rmodal").hidden) return;
+      if (ids.length > 1) $("authorVal").textContent = `작성자 불러오는 중… (${i + 1}/${ids.length})`;
+      try {
+        const r = authorCache[ids[i]] || (authorCache[ids[i]] = await call(`/api/author?id=${encodeURIComponent(ids[i])}`));
+        if (r.deleted) gone.push(i + 1);
+        else if (r.author && !names.includes(r.author)) names.push(r.author);
+      } catch (err) { failed = err.message === "not found" ? "작성자 조회 기능을 준비 중이에요." : err.message; break; }
+    }
+    if (!$("authorVal")) return;
+    if (failed && !names.length) { $("authorVal").textContent = fallback; $("authorVal").className = "val note"; $("authorMsg").textContent = failed; return; }
+    if (!names.length) {
+      $("authorVal").textContent = "YouTube에서 이미 삭제된 댓글이에요. 신고가 받아들여졌거나 작성자가 지운 거예요.";
+      $("authorVal").className = "val note";
+      $("authorMsg").textContent = "이 댓글은 제보하지 않아도 돼요. 목록에서 🗑 삭제됨을 눌러 알려 주세요.";
+      return;
+    }
+    const txt = names.join(", ");
+    window._rcopy[k] = txt;
+    $("authorVal").textContent = txt;
+    $("authorCopy").disabled = false;
+    const notes = [];
+    if (gone.length) notes.push(`${gone.join(", ")}번 댓글은 이미 삭제돼서 뺐어요.`);
+    if (failed) notes.push("일부는 불러오지 못했어요. 원 댓글에서 확인해 주세요.");
+    if (ids.length > 1 && names.length > 1) notes.push("작성자가 여러 명이라 쉼표로 이어 두었어요.");
+    $("authorMsg").textContent = notes.join(" ");
   }
   // 같은 영상의 여러 댓글을 제보 한 건으로 (양식의 URL·작성일 칸은 하나라 영상 링크와 가장 최근 날짜를 씀)
   function openBundle(items) {
@@ -555,7 +598,7 @@
       ["게시 플랫폼", { pick: "유튜브" }],
       ["게시물 URL", { copy: vurl, hint: "칸이 하나라 영상 링크를 넣고, 댓글별 링크는 신고 내용에 들어 있어요." }],
       ["게시 일자", { copy: last, hint: "여러 건이라 가장 최근 댓글 날짜예요. 달력에서 이 날짜를 고르세요." }],
-      ["게시물 작성자", { note: "① 원 댓글을 열어 각 댓글의 닉네임(@로 시작)을 확인해 ‘@닉네임1, @닉네임2’처럼 쉼표로 이어 넣어 주세요." }],
+      ["게시물 작성자", { author: items.map((x) => x.id) }],
       ["첨부 자료", { note: `파일 칸이 3개라 ${items.length > 3 ? "댓글 여러 개를 한 장에 담거나 이어 붙인 캡처로" : "댓글마다 한 장씩"} 올려 주세요. 캡처 날짜·댓글 내용·URL·작성자가 보이게 찍어 주세요.` }],
     ], items[0].link, `영상 하나로 묶어서 제보 · ${items.length}건`);
   }

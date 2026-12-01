@@ -1,10 +1,10 @@
 {
- "updated_at": "2026-12-01 09:20",
+ "updated_at": "2026-12-01 11:27",
  "since": "2026-11-22",
  "api": "https://iridan-watch-api.dstorage-dev.workers.dev",
- "videos_tracked": 2247,
- "comments_collected": 91978,
- "comments_checked": 91978,
+ "videos_tracked": 2262,
+ "comments_collected": 91979,
+ "comments_checked": 91979,
  "videos_flagged": [
   {
    "video_id": "0GThFZiLjMs",
@@ -1202,12 +1202,12 @@
  "themes_7d": [
   {
    "theme": "팬덤 비하",
-   "count": 288,
-   "indirect": 152
+   "count": 287,
+   "indirect": 151
   },
   {
    "theme": "외모 조롱",
-   "count": 179,
+   "count": 178,
    "indirect": 81
   },
   {
@@ -1217,8 +1217,8 @@
   },
   {
    "theme": "인기 조롱",
-   "count": 111,
-   "indirect": 84
+   "count": 110,
+   "indirect": 83
   },
   {
    "theme": "원이 춤 실력",
@@ -1227,12 +1227,12 @@
   },
   {
    "theme": "활동 방식 조롱",
-   "count": 107,
-   "indirect": 80
+   "count": 105,
+   "indirect": 78
   },
   {
    "theme": "노래 실력 부족",
-   "count": 99,
+   "count": 96,
    "indirect": 45
   },
   {
@@ -1247,7 +1247,7 @@
   },
   {
    "theme": "춤 실력 조롱",
-   "count": 71,
+   "count": 70,
    "indirect": 40
   },
   {
@@ -1257,8 +1257,8 @@
   },
   {
    "theme": "라이브 논란",
-   "count": 61,
-   "indirect": 43
+   "count": 56,
+   "indirect": 40
   }
  ],
  "themes_all": [
