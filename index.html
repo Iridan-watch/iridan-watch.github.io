@@ -1,0 +1,1334 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>리센느 악플 모니터링</title>
+<style>
+  :root {
+    --bg: #f6f5f2; --panel: #ffffff; --ink: #1d1c1a; --muted: #6b6862; --line: #e4e1db;
+    --accent: #5b4bd6; --s3: #c2372b; --s2: #d9822b; --s1: #8a8578; --chip: #efede8;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #151517; --panel: #1e1e21; --ink: #ecebe8; --muted: #a09d96; --line: #2f2f33;
+            --accent: #a99cff; --s3: #ff6b5e; --s2: #f0a54a; --s1: #9a968d; --chip: #2a2a2e; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+         font: 15px/1.6 "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif; }
+  .wrap { max-width: 920px; margin: 0 auto; padding: 32px 20px 64px; }
+  header h1 { font-size: 26px; margin: 0 0 4px; letter-spacing: -0.02em; }
+  header p { margin: 0; color: var(--muted); font-size: 14px; }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 22px 0; }
+  .stat { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+  .stat b { display: block; font-size: 24px; letter-spacing: -0.02em; }
+  .stat span { color: var(--muted); font-size: 13px; }
+  .notice { background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--accent);
+            border-radius: 10px; padding: 12px 16px; font-size: 14px; color: var(--muted); margin-bottom: 20px; }
+  .notice strong { color: var(--ink); }
+  .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 14px;
+              position: sticky; top: 0; background: var(--bg); padding: 10px 0; z-index: 2; }
+  .controls input, .controls select {
+    font: inherit; font-size: 14px; color: var(--ink); background: var(--panel);
+    border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; }
+  .controls input[type=search] { flex: 1 1 220px; }
+  .controls label { font-size: 14px; color: var(--muted); display: flex; gap: 6px; align-items: center; }
+  .count { color: var(--muted); font-size: 13px; margin: 0 0 10px; }
+  .item { background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
+          padding: 14px 16px; margin-bottom: 10px; display: grid; gap: 8px; }
+  .item.done { opacity: .5; }
+  .meta { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 12.5px; }
+  .tag { background: var(--chip); border-radius: 999px; padding: 2px 10px; }
+  .sev { color: #fff; font-weight: 700; border-radius: 999px; padding: 2px 10px; }
+  .sev-3 { background: var(--s3); } .sev-2 { background: var(--s2); } .sev-1 { background: var(--s1); }
+  .text { font-size: 16px; white-space: pre-wrap; word-break: break-word; }
+  .reason { color: var(--muted); font-size: 13.5px; }
+  .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; font-size: 13px; color: var(--muted); }
+  .foot a { color: var(--accent); font-weight: 600; text-decoration: none; }
+  .foot a:hover { text-decoration: underline; }
+  .video { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 60%; }
+  .tag.kind-in { background: var(--accent); color: #fff; }
+  .tag.suspect { border: 1px dashed var(--muted); background: transparent; }
+  .implied { font-size: 14px; border-left: 3px solid var(--accent); padding: 2px 0 2px 10px; }
+  .implied b { color: var(--accent); }
+  .themes { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; margin-bottom: 20px; }
+  .themes h2 { font-size: 15px; margin: 0 0 10px; }
+  .theme { display: grid; grid-template-columns: minmax(120px, 34%) 1fr 64px; gap: 10px; align-items: center;
+           font-size: 13.5px; padding: 4px 0; cursor: pointer; border: 0; background: none; color: inherit; width: 100%; text-align: left; font-family: inherit; }
+  .theme:hover .bar, .theme.on .bar { background: var(--accent); }
+  .theme .bar { height: 10px; border-radius: 5px; background: var(--s1); }
+  .theme .n { color: var(--muted); text-align: right; }
+  .empty { text-align: center; color: var(--muted); padding: 48px 0; }
+  .reacts { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .react { font: inherit; font-size: 13px; color: var(--ink); background: var(--chip); border: 1px solid transparent;
+           border-radius: 999px; padding: 3px 11px; cursor: pointer; display: inline-flex; gap: 5px; align-items: center; }
+  .react:hover { border-color: var(--line); }
+  .react.on { background: var(--accent); color: #fff; }
+  .react b { font-weight: 700; min-width: 1ch; }
+  .react:disabled { opacity: .5; cursor: default; }
+  .tag.pending { background: var(--s2); color: #fff; }
+  .tag.gone { background: #2e8b57; color: #fff; }
+  .item.deleted .text { text-decoration: line-through; text-decoration-color: var(--muted); }
+  .item.deleted { opacity: .65; }
+  .admin { margin-top: 18px; font-size: 13px; }
+  .admin button, .admin input { font: inherit; font-size: 13px; border-radius: 8px; border: 1px solid var(--line);
+                                background: var(--panel); color: var(--ink); padding: 6px 10px; }
+  .admin button.primary { background: var(--accent); color: #fff; border-color: var(--accent); cursor: pointer; }
+  .admin .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 8px; }
+  .msg { color: var(--muted); font-size: 13px; }
+  .react.admin-hide { background: transparent; border-color: var(--s3); color: var(--s3); margin-left: auto; }
+  .react.admin-show { background: transparent; border-color: var(--accent); color: var(--accent); margin-left: auto; }
+  .item.is-hidden { outline: 2px dashed var(--s3); opacity: .7; }
+  .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: var(--ink); color: var(--bg);
+           padding: 8px 14px; border-radius: 999px; font-size: 13px; opacity: 0; transition: opacity .2s; pointer-events: none; }
+  .toast.show { opacity: .92; }
+  .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 8px; margin: 0 0 18px; padding: 0; list-style: none; }
+  .steps li { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font-size: 13px; color: var(--muted); }
+  .steps b { display: block; color: var(--ink); font-size: 14px; margin-bottom: 2px; }
+  .steps b::before { content: attr(data-n); display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%;
+                     background: var(--accent); color: #fff; font-size: 12px; margin-right: 6px; }
+  .box { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; margin-bottom: 20px; }
+  .box h2 { font-size: 15px; margin: 0 0 8px; }
+  .box .sub { color: var(--muted); font-size: 13px; margin: 0 0 10px; }
+  .submit-row { display: flex; gap: 8px; flex-wrap: wrap; }
+  .submit-row input { flex: 1 1 260px; font: inherit; font-size: 14px; color: var(--ink); background: var(--bg);
+                      border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; }
+  .btn { font: inherit; font-size: 13.5px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel);
+         color: var(--ink); padding: 7px 12px; cursor: pointer; }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .btn:disabled { opacity: .5; cursor: default; }
+  .vlist { display: grid; gap: 6px; }
+  .vrow { display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: center; padding: 8px 10px; border-radius: 8px; background: var(--bg); }
+  .vrow .t { font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .vrow .m { font-size: 12.5px; color: var(--muted); }
+  .vrow > div:first-child { min-width: 0; }
+  .vrow .acts { display: flex; gap: 6px; white-space: nowrap; }
+  .vrow.on { outline: 2px solid var(--accent); }
+  .ratio { color: var(--s3); font-weight: 700; }
+  .filterchip { display: inline-flex; gap: 6px; align-items: center; background: var(--accent); color: #fff; border-radius: 999px;
+                padding: 5px 12px; font-size: 13px; margin: 0; cursor: pointer; border: 0; font-family: inherit; }
+  .filterchip[hidden] { display: none; }
+  .selbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0 0 10px; font-size: 13px; }
+  .selbar .n { font-weight: 700; }
+  .pick { display: inline-flex; align-items: center; gap: 5px; font-size: 13px; color: var(--muted); cursor: pointer; }
+  .item.picked { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; }
+  .modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,.45); display: grid; place-items: center; z-index: 20; padding: 16px; }
+  .modal-bg[hidden] { display: none; }
+  .modal { background: var(--panel); color: var(--ink); border-radius: 14px; width: min(720px, 100%); max-height: 92vh; overflow: auto;
+           padding: 18px 20px; box-shadow: 0 10px 40px rgba(0,0,0,.25); }
+  .modal h2 { font-size: 17px; margin: 0 0 4px; }
+  .modal .sub { color: var(--muted); font-size: 13px; margin: 0 0 14px; }
+  .frow { display: grid; grid-template-columns: 110px 1fr auto; gap: 10px; align-items: start; padding: 9px 0; border-top: 1px solid var(--line); }
+  .frow .lab { font-weight: 700; font-size: 14px; padding-top: 6px; }
+  .frow .lab i { color: var(--s3); font-style: normal; margin-left: 2px; }
+  .frow .val { font-size: 14px; padding: 6px 10px; background: var(--bg); border-radius: 8px; white-space: pre-wrap; word-break: break-all; min-height: 20px; }
+  .frow .val.pick { background: transparent; padding-left: 0; color: var(--ink); }
+  .frow .val.pick b { background: var(--chip); border-radius: 999px; padding: 2px 10px; }
+  .frow .val.note { background: transparent; padding-left: 0; color: var(--muted); font-size: 13px; }
+  .frow .val.long { max-height: 200px; overflow: auto; }
+  .copy { white-space: nowrap; }
+  .copy.done { background: #2e8b57; border-color: #2e8b57; color: #fff; }
+  .modal .acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .seg { display: inline-flex; background: var(--chip); border-radius: 10px; padding: 3px; gap: 3px; margin: 0 0 10px; }
+  .seg button { font: inherit; font-size: 14px; border: 0; background: transparent; color: var(--muted); padding: 7px 14px;
+                border-radius: 8px; cursor: pointer; }
+  .seg button.on { background: var(--panel); color: var(--ink); font-weight: 700; box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+  .board { display: grid; grid-template-columns: 270px minmax(0, 1fr); gap: 14px; align-items: start; }
+  .board > div, .item, .item > * { min-width: 0; }
+  .item { grid-template-columns: minmax(0, 1fr); }
+  .text, .implied, .reason { overflow-wrap: anywhere; }
+  .meta { min-width: 0; }
+  .vside { position: sticky; top: 64px; max-height: calc(100vh - 80px); overflow: auto; background: var(--panel);
+           border: 1px solid var(--line); border-radius: 12px; padding: 6px; }
+  .vside h3 { font-size: 13px; color: var(--muted); font-weight: 600; margin: 6px 8px 6px; }
+  .vg { display: grid; grid-template-columns: 1fr auto; gap: 6px; align-items: center; width: 100%; text-align: left; font: inherit;
+        background: transparent; border: 0; border-radius: 8px; padding: 7px 8px; cursor: pointer; color: var(--ink); }
+  .vg:hover { background: var(--bg); }
+  .vg.on { background: var(--accent); color: #fff; }
+  .vg .t { font-size: 13px; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .vg .c { font-size: 12px; color: var(--muted); }
+  .vg.on .c { color: #fff; opacity: .85; }
+  .vg .n { font-size: 12px; font-weight: 700; background: var(--chip); color: var(--ink); border-radius: 999px; padding: 1px 8px; }
+  .vg.on .n { background: #fff; color: var(--accent); }
+  .vhead { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; margin-bottom: 10px; }
+  .vhead h3 { font-size: 15px; margin: 0 0 2px; }
+  .vhead .m { color: var(--muted); font-size: 13px; margin-bottom: 8px; }
+  .vhead .acts { display: flex; flex-wrap: wrap; gap: 8px; }
+  @media (max-width: 760px) {
+    .board { grid-template-columns: minmax(0, 1fr); }
+    .foot { flex-direction: column; align-items: flex-start; }
+    .video { max-width: 100%; }
+    .vside { position: static; max-height: 230px; }
+  }
+  .viz-root { --s1: #257de0; --s2: #f47230; --s3c: #00b894; --s4: #f2a600; --s5: #ee7fac; --s6: #008a17;
+              --grid: #ecebe7; --axis: #8a877f; position: relative; }
+  @media (prefers-color-scheme: dark) {
+    .viz-root { --s1: #338ced; --s2: #e76624; --s3c: #00a888; --s4: #d28e05; --s5: #e24d8b; --s6: #0aac23;
+                --grid: #2c2c30; --axis: #8d8a83; }
+  }
+  .vizbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 8px; }
+  .vizbar .seg { margin: 0; }
+  .legend { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 12.5px; color: var(--muted); margin: 4px 0 2px; }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .legend i { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+  .legend i.line { height: 3px; border-radius: 2px; }
+  #chart svg { width: 100%; height: auto; display: block; overflow: visible; }
+  #chart text { font-size: 11px; fill: var(--axis); font-family: inherit; }
+  .tip { position: absolute; pointer-events: none; background: var(--panel); border: 1px solid var(--line); border-radius: 8px;
+         padding: 8px 10px; font-size: 12.5px; box-shadow: 0 4px 14px rgba(0,0,0,.12); min-width: 140px; z-index: 3; }
+  .tip b { display: block; margin-bottom: 4px; }
+  .tip div { display: flex; justify-content: space-between; gap: 12px; }
+  .tip i { width: 9px; height: 9px; border-radius: 2px; display: inline-block; margin-right: 5px; }
+  .ttable { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  .ttable th, .ttable td { text-align: right; padding: 4px 6px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  .ttable th:first-child, .ttable td:first-child { text-align: left; }
+  .twrap { max-height: 280px; overflow: auto; }
+  .acc { border-radius: 10px; background: var(--bg); padding: 10px 12px; margin-bottom: 6px; }
+  .acc-h { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .acc-h .h { font-weight: 700; font-size: 14.5px; }
+  .acc-h .cnt { background: var(--s3); color: #fff; border-radius: 999px; padding: 1px 9px; font-size: 12.5px; font-weight: 700; }
+  .acc-h .m { color: var(--muted); font-size: 12.5px; }
+  .acc-h .sp { margin-left: auto; display: flex; gap: 6px; flex-wrap: wrap; }
+  .acc-list { margin-top: 8px; display: grid; gap: 6px; }
+  .acc-it { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; display: grid; gap: 4px; }
+  .acc-it .t { font-size: 14px; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .acc-it .m { font-size: 12px; color: var(--muted); }
+  .acc-it .b { display: flex; gap: 6px; flex-wrap: wrap; }
+  footer { margin-top: 36px; font-size: 13px; color: var(--muted); }
+  .legalnote { background: var(--panel); border: 1px solid var(--line); border-left: 4px solid #6b4fd8; border-radius: 10px;
+               padding: 12px 16px; font-size: 14px; line-height: 1.6; margin: 0 0 12px; }
+  .legalnote[hidden] { display: none; }
+  .legal { font-weight: 700; color: #fff; background: #6b4fd8; border-radius: 6px; padding: 1px 7px; font-size: 12.5px; }
+  .legal.B { background: #9c8ce0; }
+  .stale { color: var(--s3); font-weight: 700; }
+  .hlinks { margin-top: 8px; display: flex; gap: 8px; flex-wrap: wrap; }
+  .hlinks a { font-size: 13.5px; text-decoration: none; background: var(--chip); color: var(--ink); border-radius: 999px; padding: 4px 12px; }
+  .raid { background: #fde3df; color: #7d1c10; border: 1px solid #f3b3a8; border-radius: 12px; padding: 12px 16px; margin: 16px 0 0;
+          display: flex; gap: 10px; align-items: center; flex-wrap: wrap; font-size: 14.5px; }
+  .raid[hidden] { display: none; }
+  .raid b { color: #b3321f; } .raid .btn { margin-left: auto; }
+  @media (prefers-color-scheme: dark) { .raid { background: #3a1d19; color: #ffd6cf; border-color: #6b2c22; } .raid b { color: #ff8a7a; } }
+  .impact { background: var(--panel); border: 1px solid var(--line); border-left: 4px solid #1f9d55; border-radius: 10px;
+            padding: 12px 16px; font-size: 14.5px; margin: -8px 0 20px; line-height: 1.6; }
+  .impact[hidden] { display: none; }
+  .impact b.big { font-size: 18px; }
+  .likes { font-weight: 700; color: var(--s3); }
+  .sharebar { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: 0 0 10px; }
+  .look-res { margin-top: 12px; border-radius: 10px; padding: 12px 14px; font-size: 14.5px; line-height: 1.6; }
+  .look-res.bad { background: #fde3df; color: #7d1c10; } .look-res.ok { background: #e7f4ea; color: #17512a; }
+  .look-res.info { background: var(--chip); color: var(--ink); }
+  @media (prefers-color-scheme: dark) { .look-res.bad { background: #3a1d19; color: #ffd6cf; } .look-res.ok { background: #16301f; color: #c9f0d3; } }
+  .look-res .acc-list { margin-top: 10px; color: var(--ink); }
+  .imp-it { border-top: 1px solid var(--line); padding: 10px 0; font-size: 14px; }
+  .imp-it .m { color: var(--muted); font-size: 12.5px; margin-bottom: 4px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>리센느 악플 모니터링</h1>
+    <p id="updated">불러오는 중…</p>
+    <div class="hlinks" id="hlinks"></div>
+  </header>
+  <div class="raid" id="raid" hidden></div>
+
+  <ol class="steps">
+    <li><b data-n="1">댓글 수집</b>리센느 영상의 댓글·대댓글을 하루 네 번 자동으로 모으고, 링크로 직접 요청할 수도 있어요.</li>
+    <li><b data-n="2">악플 분류</b>AI가 악플과 돌려까기를 두 단계로 걸러 ‘확실’과 ‘의심’으로 나눠요.</li>
+    <li><b data-n="3">검토·선택</b>댓글을 직접 읽고 신고할 것만 골라 체크해요.</li>
+    <li><b data-n="4">신고</b>골라 둔 목록을 엑셀로 받아 신고 사이트 입력란에 옮기고, YouTube에서도 신고해요.</li>
+  </ol>
+
+  <section class="stats" id="stats"></section>
+  <div class="impact" id="impact" hidden></div>
+
+  <section class="box viz-root" id="trendBox" hidden>
+    <h2>악플 추이 <span style="color:var(--muted);font-weight:400;font-size:13px">· 댓글 작성일 기준 · 최근 30일</span></h2>
+    <div class="vizbar">
+      <div class="seg" id="trendSeg">
+        <button data-view="total" class="on">확실 / 의심</button>
+        <button data-view="artist">멤버별</button>
+      </div>
+      <button class="btn" id="trendTableBtn">표로 보기</button>
+    </div>
+    <div class="legend" id="trendLegend"></div>
+    <div id="chart"></div>
+    <div class="tip" id="tip" hidden></div>
+    <div class="twrap" id="trendTable" hidden></div>
+  </section>
+
+  <section class="box" id="lookBox">
+    <h2>의심 계정 조회</h2>
+    <p class="sub">다른 영상에서 본 의심 계정의 <b>@아이디</b>나 <b>채널 링크</b>를 넣으면, 지금까지 추적한 리센느 영상에서 악플을 단 적이 있는지 확인해요.</p>
+    <div class="submit-row">
+      <input type="text" id="lookInput" placeholder="@아이디 · youtube.com/@아이디 · youtube.com/channel/UC…" autocomplete="off">
+      <button class="btn primary" id="lookBtn">조회</button>
+    </div>
+    <div id="lookResult"></div>
+  </section>
+
+  <section class="box" id="submitBox" hidden>
+    <h2>영상 링크로 수집 요청</h2>
+    <p class="sub">자동 수집에서 빠진 영상이 있으면 링크를 넣어 주세요. 댓글과 대댓글을 모아 같은 기준으로 분류하고, 약 5~10분 뒤 목록에 반영돼요. 리센느 관련 영상만 받아요.</p>
+    <div class="submit-row">
+      <input type="url" id="submitUrl" placeholder="https://www.youtube.com/watch?v=… 또는 youtu.be/…">
+      <button class="btn primary" id="submitBtn">수집 요청</button>
+    </div>
+    <p class="msg" id="submitMsg"></p>
+  </section>
+
+  <section class="box" id="repBox" hidden>
+    <h2>반복 악플 계정 <span id="repCount" style="color:var(--muted);font-weight:400"></span></h2>
+    <p class="sub" id="repRule"></p>
+    <div id="repList"></div>
+    <button class="btn" id="repMore" hidden style="margin-top:4px"></button>
+  </section>
+
+  <section class="box" id="vbox" hidden>
+    <h2>악성 컨텐츠 의심 영상 <span id="vcount" style="color:var(--muted);font-weight:400"></span></h2>
+    <p class="sub" id="vrule"></p>
+    <div class="vlist" id="vlist"></div>
+    <button class="btn" id="vmore" hidden style="margin-top:8px"></button>
+  </section>
+  <section class="themes" id="themes" hidden>
+    <h2>최근 7일 반복되는 부정적 서사 <span style="font-weight:400;color:var(--muted);font-size:13px">· 누르면 해당 댓글만 보기</span></h2>
+    <div id="themeList"></div>
+  </section>
+
+  <div class="notice">
+    <strong>이용 안내</strong> · AI가 판정한 목록이라 오판이 섞여 있을 수 있어요. <strong>‘의심’</strong> 표시는 사람이 꼭 확인해야 하는 항목이에요.
+    제보 전에 <strong>‘원 댓글 보기’</strong>로 직접 확인해 주세요.<br>
+    <strong>‘원 댓글 보기’를 눌렀는데 댓글이 안 보이면</strong>, 이미 신고가 받아들여져 삭제됐거나 작성자가 지운 거예요.
+    그럴 땐 <strong>🗑 삭제됨</strong>을 눌러 알려 주세요. YouTube에서 삭제가 확인된 댓글은 자동으로 <strong>✅ 삭제 확인</strong> 표시가 붙고 며칠 뒤 목록에서 내려가요.<br>
+    <span id="reactHelp">각 댓글의 <strong>🚨 신고함</strong>은 YouTube나 소속사에 신고했을 때 눌러 주세요. 2명 이상 누르면 <strong>‘🚨 신고함’ 탭</strong>으로 자동으로 옮겨져서 남은 댓글에 집중할 수 있어요. <strong>🙅 패스</strong>는 악플이 아니라고 생각될 때 눌러 주세요. 누르고 3분이 지나면 목록에서 사라져요(그 전에 다시 누르면 취소).</span>
+    작성자 정보는 표시하지 않으며, 작성자에게 직접 대응하기보다 소속사 제보 창구와 YouTube 신고 기능을 이용해 주세요.
+  </div>
+
+  <div class="seg" id="confSeg">
+    <button data-conf="확실" class="on">확실만 보기</button>
+    <button data-conf="">확실 + 의심 같이 보기</button>
+    <button data-conf="reported" id="reportedTab">🚨 신고함</button>
+    <button data-conf="legal" id="legalTab">⚖ 소속사 법적 대응 후보</button>
+  </div>
+  <div class="legalnote" id="legalNote" hidden>
+    <b>⚖ 소속사(더뮤즈) 법적 대응 후보</b> — 리센느 멤버나 그룹을 겨냥한 댓글 중 <b>모욕</b>(욕설·경멸적 비하·성적 비하),
+    <b>명예훼손</b>(학폭·사생활·조작 등을 사실처럼 단정), <b>협박</b> 요건에 해당할 만한 것만 AI가 골랐어요.
+    <b>A</b>는 요건이 분명한 것, <b>B</b>는 다툼 여지가 있는 것이에요. 단순 비평·돌려까기는 여기 없고 다른 탭에서 YouTube 신고로 처리해 주세요.
+    <br><span style="color:var(--muted)">법률 판단이 아니라 제보 우선순위예요. 최종 판단은 소속사와 변호사가 해요. 제보할 땐 원 댓글 캡처를 꼭 첨부해 주세요(작성자·날짜·URL이 보이게).</span>
+  </div>
+  <div class="controls">
+    <input type="search" id="q" placeholder="댓글·영상 제목 검색">
+    <select id="sev">
+      <option value="0">심각도 전체</option>
+      <option value="3">3 (심각)만</option>
+      <option value="2">2 이상</option>
+    </select>
+    <select id="kind">
+      <option value="">종류 전체</option>
+      <option value="돌려까기">돌려까기</option>
+      <option value="직접 비하">직접 비하</option>
+    </select>
+    <select id="cat"><option value="">유형 전체</option></select>
+    <select id="sort">
+      <option value="likes">노출 큰 순 (좋아요)</option>
+      <option value="sev">심각도순</option>
+      <option value="new">최신순</option>
+      <option value="react">리액션 많은 순</option>
+    </select>
+    <label><input type="checkbox" id="hideDone"> 내가 누른 것 숨기기</label>
+    <label><input type="checkbox" id="onlyPending"> 정리 대기만</label>
+    <button class="filterchip" id="vidChip" hidden></button>
+    <button class="filterchip" id="shareChip" hidden></button>
+  </div>
+  <div class="sharebar" id="sharebar" hidden>
+    <button class="btn primary" id="shareBtn">🎯 오늘 내 몫 10개 받기</button>
+    <span class="count" style="margin:0">아직 신고가 적은 악플 중에서 사람마다 다르게 골라 줘요. 중복 신고 없이 나눠서 처리해요.</span>
+  </div>
+  <p class="count" id="count"></p>
+  <div class="selbar">
+    <span>선택 <span class="n" id="selN">0</span>건</span>
+    <button class="btn primary" id="exportBtn" disabled>선택 항목 엑셀로 받기</button>
+    <button class="btn" id="selAll">보이는 항목 모두 선택</button>
+    <button class="btn" id="selNone">선택 해제</button>
+    <button class="btn" id="shotSel" hidden disabled>📸 선택 항목 스크린샷</button>
+  </div>
+  <div class="board">
+    <aside class="vside" id="vside"></aside>
+    <div>
+      <div class="vhead" id="vhead" hidden></div>
+      <main id="list"></main>
+    </div>
+  </div>
+
+  <section class="admin" id="admin" hidden>
+    <button id="adminOpen">🔒 운영자 정리</button>
+    <div id="adminPanel" hidden>
+      <div class="row" id="loginRow">
+        <input type="password" id="pw" placeholder="운영자 비밀번호" autocomplete="current-password">
+        <button class="primary" id="loginBtn">운영자 모드 켜기</button>
+      </div>
+      <div class="row" id="adminTools" hidden>
+        <button class="primary" id="cleanBtn">정리 대기 항목 목록에서 내리기</button>
+        <label><input type="checkbox" id="showHidden"> 숨긴 항목도 보기</label>
+        <button id="logoutBtn">운영자 모드 끄기</button>
+      </div>
+      <p class="msg" id="adminMsg"></p>
+      <div id="shotBox" hidden>
+        <h3 style="margin:14px 0 4px;font-size:15px">📸 스크린샷 요청</h3>
+        <p class="msg" style="margin:0 0 6px">각 댓글의 📸 버튼이나 선택 후 '선택 항목 스크린샷'으로 요청해요. YouTube 원본 화면을 찍어서 압축 파일(zip)로 받아요. 보통 1~3분 걸리고, 파일은 7일 동안 받을 수 있어요. 이미 지워진 댓글은 찍히지 않아요.</p>
+        <div id="shotList"></div>
+      </div>
+
+    </div>
+  </section>
+
+  <footer>
+    YouTube 공개 댓글을 자동 수집해 하루 네 번 갱신합니다.
+  </footer>
+</div>
+<div class="toast" id="toast"></div>
+<div class="modal-bg" id="rmodal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="rtitle">
+    <h2 id="rtitle">소속사 제보 양식에 옮기기</h2>
+    <p class="sub">제보 사이트 칸 순서 그대로예요. ‘선택’ 칸은 같은 항목을 고르고, 나머지는 [복사] 후 붙여 넣으세요.</p>
+    <div id="rform"></div>
+    <div class="acts">
+      <a class="btn" id="rOpenComment" target="_blank" rel="noopener noreferrer">① 원 댓글 열기 (캡처용)</a>
+      <a class="btn primary" href="https://themuze.kr/protect" target="_blank" rel="noopener noreferrer">② 제보 사이트 열기</a>
+      <button class="btn" id="rClose" style="margin-left:auto">닫기</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+  const REPORTED_MIN = 2; // '🚨 신고함'이 이만큼 눌리면 신고함 탭으로 자동 이동
+  const THRESHOLD = 3; // 같은 리액션이 이만큼 모이면 '정리 대기'
+  const KINDS = [["report", "🚨 신고함"], ["pass", "🙅 패스"], ["deleted", "🗑 삭제됨"]];
+  const $ = (id) => document.getElementById(id);
+  const local = {
+    get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } },
+    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} },
+  };
+  let data = { items: [] };
+  let theme = "";
+  let vidFilter = "";
+  let confMode = "확실"; // 기본: 확실만 보기 (오판이 섞인 '의심'은 원할 때만)
+  const picked = new Set();
+  let shown = [];
+  let api = "";
+  let counts = {}, hidden = {}, mine = {}, passing = {}, passDelay = 180;
+  let adminPw = ""; // 운영자 모드: 비밀번호는 이 페이지를 연 동안 메모리에만 보관
+
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) =>
+    ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const fmt = (n) => Number(n || 0).toLocaleString("ko-KR");
+  const toast = (t) => { const el = $("toast"); el.textContent = t; el.classList.add("show");
+                         clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove("show"), 2200); };
+  const isReported = (it) => ((counts[it.id] || {}).report || 0) >= REPORTED_MIN;
+  const total = (id) => Object.values(counts[id] || {}).reduce((a, b) => a + b, 0);
+  // '패스'는 한 번만 눌려도 잠시 뒤 자동으로 숨겨짐 (그 사이 다시 누르면 취소)
+  const passTimers = {};
+  function schedulePassHide(id, sec) {
+    passing[id] = sec;
+    clearTimeout(passTimers[id]);
+    passTimers[id] = setTimeout(() => {
+      if (passing[id] === undefined) return;
+      delete passing[id]; hidden[id] = "pass";
+      render(); renderRepeat();
+    }, Math.max(0, sec) * 1000 + 500);
+  }
+  const pendingReason = (it) => {
+    const c = counts[it.id] || {};
+    if ((c.deleted || 0) >= THRESHOLD || it.deleted) return "deleted";
+    return "";
+  };
+
+  // ---- 오늘 내 몫 10개: 신고가 적은 악플을 사람마다 다르게 나눠 줌 ----
+  const dayKey = () => new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
+  let share = local.get("share", null);
+  if (!share || share.day !== dayKey()) share = null;
+  let shareOn = false;
+  const seedRand = (seed) => { let x = (seed >>> 0) || 1; return () => (x = (Math.imul(x, 1664525) + 1013904223) >>> 0) / 4294967296; };
+  const shareDone = (id) => (mine[id] || []).length > 0 || !!hidden[id] || isReported({ id });
+  function pickShare() {
+    let seed = local.get("seed", 0);
+    if (!seed) { seed = 1 + Math.floor(Math.random() * 2 ** 30); local.set("seed", seed); }
+    const before = new Set(share ? share.ids : []);
+    const ok = (it) => !hidden[it.id] && !it.deleted && !isReported(it) && !(mine[it.id] || []).length && !before.has(it.id);
+    let pool = data.items.filter((it) => ok(it) && it.confidence === "확실");
+    if (pool.length < 10) pool = pool.concat(data.items.filter((it) => ok(it) && it.confidence !== "확실" && it.severity >= 2));
+    const rep = (it) => (counts[it.id] || {}).report || 0;
+    pool.sort((a, b) => rep(a) - rep(b) || (b.likes || 0) - (a.likes || 0) || b.severity - a.severity || b.posted.localeCompare(a.posted));
+    const cand = pool.slice(0, 40);
+    const round = share ? share.round + 1 : 1;
+    const rnd = seedRand(seed + Number(dayKey().replace(/-/g, "")) + round * 7919);
+    for (let i = cand.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [cand[i], cand[j]] = [cand[j], cand[i]]; }
+    share = { day: dayKey(), ids: cand.slice(0, 10).map((x) => x.id), round };
+    local.set("share", share);
+    shareOn = true;
+  }
+  function renderShare() {
+    if (!api) return;
+    $("sharebar").hidden = false;
+    const n = share ? share.ids.filter(shareDone).length : 0;
+    const all = share && n >= share.ids.length;
+    $("shareBtn").textContent = !share ? "🎯 오늘 내 몫 10개 받기" : all ? "🎯 10개 더 받기" : shareOn ? "🎯 내 몫 보는 중" : "🎯 내 몫 다시 보기";
+    $("shareBtn").disabled = shareOn && !all;
+    $("shareChip").hidden = !shareOn;
+    if (shareOn && share) $("shareChip").textContent = `🎯 내 몫 ${n}/${share.ids.length} 완료${all ? " 🎉" : ""} · 전체 목록으로 ✕`;
+  }
+
+  function render() {
+    const q = $("q").value.trim().toLowerCase();
+    const minSev = Number($("sev").value);
+    const cat = $("cat").value, conf = confMode, kind = $("kind").value;
+    const hideMine = $("hideDone").checked, onlyPending = $("onlyPending").checked;
+    const showHidden = adminPw && $("showHidden").checked;
+    let items = data.items.filter((it) =>
+      (showHidden || !hidden[it.id]) &&
+      it.severity >= minSev &&
+      (!cat || it.category === cat) &&
+      (conf === "legal" ? !!it.legal_grade
+        : conf === "reported" ? isReported(it) : !isReported(it) && (!conf || it.confidence === conf)) &&
+      (!kind || it.kind === kind) &&
+      (!theme || it.theme === theme) &&
+      (!hideMine || !(mine[it.id] || []).length) &&
+      (!onlyPending || pendingReason(it)) &&
+      (!q || (it.text + " " + it.video + " " + (it.implied || "")).toLowerCase().includes(q)));
+    if (shareOn && share) items = data.items.filter((it) => share.ids.includes(it.id) && (showHidden || !hidden[it.id] || shareDone(it.id)));
+    renderShare();
+    renderSide(items);
+    if (vidFilter && !shareOn) items = items.filter((it) => it.vid === vidFilter);
+    renderHead(items);
+    const sort = $("sort").value;
+    if (conf === "legal") items.sort((a, b) => (a.deleted - b.deleted) || a.legal_grade.localeCompare(b.legal_grade) || b.posted.localeCompare(a.posted));
+    else items.sort(sort === "likes" ? (a, b) => (a.deleted - b.deleted) || (b.likes || 0) - (a.likes || 0) || b.posted.localeCompare(a.posted)
+      : sort === "new" ? (a, b) => b.posted.localeCompare(a.posted)
+      : sort === "react" ? (a, b) => total(b.id) - total(a.id)
+      : (a, b) => (a.deleted - b.deleted) || (a.confidence === "의심") - (b.confidence === "의심") ||
+                  b.severity - a.severity || b.posted.localeCompare(a.posted));
+
+    shown = items;
+    const nRep = data.items.filter((it) => !hidden[it.id] && isReported(it)).length;
+    $("reportedTab").textContent = `🚨 신고함 ${fmt(nRep)}`;
+    const nLegal = data.items.filter((it) => !hidden[it.id] && it.legal_grade).length;
+    const nA = data.items.filter((it) => !hidden[it.id] && it.legal_grade === "A").length;
+    $("legalTab").textContent = `⚖ 소속사 법적 대응 후보 ${fmt(nLegal)} (A ${fmt(nA)})`;
+    $("legalNote").hidden = conf !== "legal";
+    const vf = vidFilter && (data.videos_flagged || []).find((v) => v.video_id === vidFilter);
+    $("vidChip").hidden = !vidFilter;
+    const vt = vf ? vf.title : ((data.items.find((x) => x.vid === vidFilter) || {}).video || "선택한 영상");
+    if (vidFilter) $("vidChip").textContent = `📺 ${vt} 의 악플만 보는 중  ✕`;
+    $("selN").textContent = picked.size; $("exportBtn").disabled = !picked.size;
+    $("shotSel").hidden = !adminPw; $("shotSel").disabled = !picked.size;
+    $("shotSel").textContent = picked.size > 40 ? "📸 스크린샷 (한 번에 40개까지)" : `📸 선택 ${picked.size}개 스크린샷`;
+    const visible = data.items.filter((it) => !hidden[it.id]).length;
+    $("count").textContent = `${fmt(items.length)}건 표시 중 (전체 ${fmt(visible)}건)`;
+    $("list").innerHTML = items.length ? items.map((it) => {
+      const c = counts[it.id] || {}, my = mine[it.id] || [], pend = pendingReason(it);
+      return `
+      <article class="item ${it.deleted ? "deleted" : ""} ${hidden[it.id] ? "is-hidden" : ""} ${picked.has(it.id) ? "picked" : ""}" data-id="${esc(it.id)}">
+        <div class="meta">
+          <label class="pick"><input type="checkbox" class="pickbox" ${picked.has(it.id) ? "checked" : ""}> 신고 목록에 담기</label>
+          ${it.deleted ? `<span class="tag gone">✅ 삭제 확인</span>` : ""}
+          ${pend && api ? `<span class="tag pending">정리 대기</span>` : ""}
+          ${passing[it.id] !== undefined ? `<span class="tag pending">⏳ 곧 목록에서 사라짐</span>` : ""}
+          ${it.legal_grade ? `<span class="legal ${it.legal_grade}" title="${esc(it.legal_reason)}">⚖ ${esc(it.legal)} ${it.legal_grade}</span>` : ""}
+          <span class="sev sev-${it.severity}">심각도 ${it.severity}</span>
+          ${it.likes ? `<span class="likes" title="좋아요가 많을수록 상단에 노출돼 더 많은 사람이 봐요">👍 ${fmt(it.likes)}</span>` : ""}
+          ${it.confidence === "의심" ? `<span class="tag suspect">의심 · 확인 필요</span>` : ""}
+          ${it.kind ? `<span class="tag ${it.kind === "돌려까기" ? "kind-in" : ""}">${esc(it.kind)}</span>` : ""}
+          <span class="tag">${esc(it.category)}</span>
+          ${it.target ? `<span class="tag">대상: ${esc(it.target)}</span>` : ""}
+          <span>${esc(it.posted)} 작성</span>
+        </div>
+        <div class="text">${esc(it.text)}</div>
+        ${it.implied ? `<div class="implied"><b>숨은 의미</b> ${esc(it.implied)}</div>` : ""}
+        ${it.reason ? `<div class="reason">판정 근거: ${esc(it.reason)}</div>` : ""}
+        <div class="foot">
+          <span class="video" title="${esc(it.video)}">📺 ${esc(it.video)} · ${esc(it.channel)}</span>
+          <span><button class="btn report-btn" data-report="1">📮 제보하기</button>
+          &nbsp;<a href="${esc(it.link)}" target="_blank" rel="noopener noreferrer">원 댓글 보기 ↗</a></span>
+        </div>
+        ${api ? `<div class="reacts">${KINDS.map(([k, label]) =>
+          `<button class="react ${my.includes(k) ? "on" : ""}" data-kind="${k}">${label} <b>${c[k] || 0}</b></button>`).join("")}
+          ${adminPw ? (hidden[it.id]
+            ? `<button class="react admin-show" data-admin="unhide">↩ 다시 보이기</button>`
+            : `<button class="react admin-hide" data-admin="shot" title="YouTube 원본 화면을 찍어 압축 파일로 받아요 (1~3분)">📸 스크린샷</button>
+               <button class="react admin-hide" data-admin="hide">🙈 숨기기</button>
+               <button class="react admin-hide" data-admin="fp" title="목록에서 내리고, 다음 실행부터 AI가 이런 댓글을 악플로 잡지 않도록 학습시켜요">✅ 악플 아님 확정</button>`) : ""}</div>` : ""}
+      </article>`;
+    }).join("") : `<div class="empty">조건에 맞는 댓글이 없어요.</div>`;
+  }
+
+  async function call(path, body) {
+    const r = await fetch(api + path, body ? {
+      method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) } : {});
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(j.error || `오류 (${r.status})`);
+    return j;
+  }
+
+  async function loadState() {
+    if (!api) return;
+    try {
+      ({ counts = {}, hidden = {}, mine = {}, passing = {}, pass_delay: passDelay = 180 } = await call("/api/state"));
+      Object.entries(passing).forEach(([id, sec]) => schedulePassHide(id, sec));
+    }
+    catch { $("reactHelp").textContent = "리액션 기능에 일시적으로 연결하지 못했어요."; }
+  }
+
+  $("list").addEventListener("click", async (e) => {
+    const b = e.target.closest(".react"); if (!b) return;
+    const id = b.closest(".item").dataset.id, kind = b.dataset.kind;
+    if (b.dataset.admin) {
+      b.disabled = true;
+      try {
+        if (b.dataset.admin === "shot") { await requestShots([id]); return; }
+        if (b.dataset.admin === "fp") {
+          await call("/api/admin/hide", { password: adminPw, ids: [id], reason: "fp" });
+          hidden[id] = "fp"; toast("악플 아님으로 확정했어요. 다음 실행부터 AI 학습 예시에 들어가요.");
+        } else if (b.dataset.admin === "hide") {
+          await call("/api/admin/hide", { password: adminPw, ids: [id], reason: "manual" });
+          hidden[id] = "manual"; toast("목록에서 숨겼어요. ‘숨긴 항목도 보기’에서 되돌릴 수 있어요.");
+        } else {
+          await call("/api/admin/unhide", { password: adminPw, ids: [id] });
+          delete hidden[id]; toast("다시 보이게 했어요.");
+        }
+        render();
+      } catch (err) { toast(err.message); b.disabled = false; }
+      return;
+    }
+    const on = (mine[id] || []).includes(kind);
+    b.disabled = true;
+    try {
+      const res = await call("/api/react", { id, kind, undo: on });
+      const was = isReported({ id });
+      counts[id] = res.counts;
+      if (!was && isReported({ id }) && confMode !== "reported") toast("신고가 2건 이상 모여 ‘🚨 신고함’ 탭으로 옮겨졌어요.");
+      mine[id] = on ? (mine[id] || []).filter((k) => k !== kind) : [...(mine[id] || []), kind];
+      if (!on && kind === "deleted") toast("알려 주셔서 고마워요. 확인되면 목록에서 내려가요.");
+      if (kind === "pass") {
+        if (!on) {
+          if (passing[id] === undefined) schedulePassHide(id, passDelay);
+          toast(`${Math.max(1, Math.round(passDelay / 60))}분 뒤 목록에서 사라져요. 실수라면 그 전에 🙅 패스를 다시 눌러 취소하세요.`);
+        } else if (!((counts[id] || {}).pass > 0)) {
+          clearTimeout(passTimers[id]); delete passing[id]; toast("패스를 취소했어요.");
+        }
+      }
+      render();
+    } catch (err) { toast(err.message); b.disabled = false; }
+  });
+
+  $("adminOpen").addEventListener("click", () => { $("adminPanel").hidden = !$("adminPanel").hidden; $("pw").focus(); });
+  $("loginBtn").addEventListener("click", async () => {
+    try {
+      await call("/api/admin/check", { password: $("pw").value });
+      adminPw = $("pw").value; $("pw").value = "";
+      $("loginRow").hidden = true; $("adminTools").hidden = false;
+      $("adminMsg").textContent = "운영자 모드예요. 🙈 숨기기는 목록에서만 내리고, ✅ 악플 아님 확정은 AI 학습에도 반영돼요.";
+      renderShots(); render(); pollShots();
+      render();
+    } catch (err) { $("adminMsg").textContent = err.message; }
+  });
+  $("pw").addEventListener("keydown", (e) => { if (e.key === "Enter") $("loginBtn").click(); });
+  $("logoutBtn").addEventListener("click", () => {
+    adminPw = ""; $("showHidden").checked = false;
+    $("loginRow").hidden = false; $("adminTools").hidden = true; $("adminMsg").textContent = ""; $("shotBox").hidden = true; render();
+    render();
+  });
+  $("showHidden").addEventListener("input", render);
+  let reviewed = false;
+  $("cleanBtn").addEventListener("click", async () => {
+    const targets = data.items.filter((it) => !hidden[it.id] && pendingReason(it));
+    if (!targets.length) { $("adminMsg").textContent = "지금 정리 대기 중인 항목이 없어요."; return; }
+    if (!reviewed) {
+      // 장난으로 몰아 누른 '패스'를 걸러낼 수 있게, 내리기 전에 한 번 모아서 보여 줌
+      reviewed = true;
+      $("onlyPending").checked = true; render();
+      $("cleanBtn").textContent = `확인했어요 — ${targets.length}건 내리기`;
+      $("adminMsg").textContent = `정리 대기 ${targets.length}건을 목록에 모아 뒀어요. 훑어본 뒤 버튼을 한 번 더 누르면 내려가요.`;
+      window.scrollTo({ top: $("list").offsetTop - 80, behavior: "smooth" });
+      return;
+    }
+    $("cleanBtn").disabled = true;
+    try {
+      for (const reason of ["pass", "deleted"]) {
+        const ids = targets.filter((it) => pendingReason(it) === reason).map((it) => it.id);
+        if (ids.length) await call("/api/admin/hide", { password: adminPw, ids, reason });
+      }
+      targets.forEach((it) => (hidden[it.id] = pendingReason(it)));
+      $("adminMsg").textContent = `${targets.length}건을 목록에서 내렸어요.`;
+      reviewed = false; $("cleanBtn").textContent = "정리 대기 항목 목록에서 내리기";
+      $("onlyPending").checked = false; render();
+    } catch (err) { $("adminMsg").textContent = err.message; }
+    $("cleanBtn").disabled = false;
+  });
+
+  // ---- 악플 추이 차트 (SVG, 단일 축) ----
+  const ARTIST_COLORS = ["--s1", "--s2", "--s3c", "--s4", "--s5", "--s6"]; // 리센느, 원이, 리브, 미나미, 메이, 제나 (고정 순서)
+  let trendView = "total";
+  let trendInfo = null;
+  function trendSeries() {
+    const t = data.trend || [];
+    if (trendView === "total")
+      return { kind: "stack", keys: [["sure", "확실", "--s1"], ["suspect", "의심", "--s2"]], rows: t };
+    const arts = data.artists || ["리센느", "원이", "리브", "미나미", "메이", "제나"];
+    return { kind: "line", keys: arts.map((a, i) => [a, a, ARTIST_COLORS[i]]),
+             rows: t.map((d) => ({ date: d.date, comments: d.comments, ...d.artists })) };
+  }
+  function drawTrend() {
+    const box = $("chart"); if (!box || !(data.trend || []).length) return;
+    const S = trendSeries(), rows = S.rows, n = rows.length;
+    trendInfo = null;
+    const W = Math.max(320, box.clientWidth || 800), H = 220, m = { l: 34, r: 10, t: 10, b: 24 };
+    const iw = W - m.l - m.r, ih = H - m.t - m.b, step = iw / n;
+    const val = (r, k) => r[k] || 0;
+    const maxV = Math.max(1, ...rows.map((r) => S.kind === "stack" ? S.keys.reduce((a, [k]) => a + val(r, k), 0)
+                                                                    : Math.max(...S.keys.map(([k]) => val(r, k)))));
+    const nice = (v) => { const p = Math.pow(10, Math.floor(Math.log10(v))); const f = v / p; return (f <= 1 ? 1 : f <= 2 ? 2 : f <= 5 ? 5 : 10) * p; };
+    // 천장 = 최댓값 + 10% 여유 (둥근 수로 올리지 않아 그래프가 납작해지지 않게)
+    const top = Math.max(1, maxV * 1.1), y = (v) => m.t + ih - (v / top) * ih;
+    const tstep = nice(top / 4), ticks = [];
+    for (let t = 0; t <= top + 1e-9; t += tstep) ticks.push(t);
+    let g = ticks.map((t) => `<line x1="${m.l}" x2="${W - m.r}" y1="${y(t)}" y2="${y(t)}" stroke="var(--grid)" stroke-width="1"/>
+      <text x="${m.l - 6}" y="${y(t) + 4}" text-anchor="end">${fmt(t)}</text>`).join("");
+    const every = Math.max(1, Math.ceil(n / Math.max(2, Math.floor(iw / 48)))); // 라벨 사이 최소 48px
+    g += rows.map((r, i) => i % every === 0
+      ? `<text x="${m.l + step * i + step / 2}" y="${H - 6}" text-anchor="middle">${r.date.slice(5).replace("-", "/")}</text>` : "").join("");
+    if (S.kind === "stack") {
+      const bw = Math.max(3, Math.min(22, step * 0.62)), gap = 2;
+      g += rows.map((r, i) => {
+        let acc = 0, out = "";
+        const x = m.l + step * i + (step - bw) / 2;
+        const segs = S.keys.filter(([k]) => val(r, k) > 0);
+        segs.forEach(([k, , c], j) => {
+          const v = val(r, k), y0 = y(acc), y1 = y(acc + v);
+          const hgt = Math.max(1, y0 - y1 - (j > 0 ? gap : 0));
+          const isTop = j === segs.length - 1, rr = Math.min(4, bw / 2, hgt / 2);
+          const yy = y1;
+          out += isTop
+            ? `<path d="M${x},${yy + hgt} V${yy + rr} Q${x},${yy} ${x + rr},${yy} H${x + bw - rr} Q${x + bw},${yy} ${x + bw},${yy + rr} V${yy + hgt} Z" fill="var(${c})"/>`
+            : `<rect x="${x}" y="${yy}" width="${bw}" height="${hgt}" fill="var(${c})"/>`;
+          acc += v;
+        });
+        return out;
+      }).join("");
+    } else {
+      g += S.keys.map(([k, , c]) => {
+        const pts = rows.map((r, i) => `${(m.l + step * i + step / 2).toFixed(1)},${y(val(r, k)).toFixed(1)}`).join(" ");
+        return `<polyline points="${pts}" fill="none" stroke="var(${c})" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`;
+      }).join("");
+    }
+    // 추세선: 날짜별 악플 합계의 선형 회귀 (오늘은 하루가 덜 끝나 계산에서 뺌)
+    if (S.kind === "stack" && n >= 3) {
+      const today = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
+      const pts = rows.map((r, i) => [i, S.keys.reduce((a, [k]) => a + val(r, k), 0), r.date])
+        .filter(([, , d]) => d !== today).map(([i, v]) => [i, v]);
+      if (pts.length >= 3) {
+        const mx = pts.reduce((a, [x]) => a + x, 0) / pts.length, my = pts.reduce((a, [, v]) => a + v, 0) / pts.length;
+        const sxx = pts.reduce((a, [x]) => a + (x - mx) ** 2, 0);
+        const slope = sxx ? pts.reduce((a, [x, v]) => a + (x - mx) * (v - my), 0) / sxx : 0;
+        const at = (i) => Math.max(0, Math.min(top, my + slope * (i - mx)));
+        const x0 = 0, x1 = pts[pts.length - 1][0];
+        const cx = (i) => m.l + step * i + step / 2;
+        g += `<line x1="${cx(x0)}" y1="${y(at(x0))}" x2="${cx(x1)}" y2="${y(at(x1))}" stroke="var(--ink)" stroke-width="2"
+                stroke-dasharray="6 4" stroke-linecap="round" opacity=".75"/>`;
+        trendInfo = { slope, days: pts.length };
+      }
+    }
+    g += `<line id="xhair" x1="0" x2="0" y1="${m.t}" y2="${m.t + ih}" stroke="var(--axis)" stroke-width="1" stroke-dasharray="3 3" visibility="hidden"/>`;
+    g += `<g id="hoverDots"></g>`;
+    g += rows.map((r, i) => `<rect class="hit" data-i="${i}" x="${m.l + step * i}" y="${m.t}" width="${step}" height="${ih}" fill="transparent"/>`).join("");
+    box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="일별 악플 추이">${g}</svg>`;
+    $("trendLegend").innerHTML = S.keys.map(([, lab, c]) =>
+      `<span><i class="${S.kind === "line" ? "line" : ""}" style="background:var(${c})"></i>${esc(lab)}</span>`).join("") +
+      (S.kind === "stack" && trendInfo ? `<span><i class="line" style="background:repeating-linear-gradient(90deg,var(--ink) 0 5px,transparent 5px 8px);opacity:.75"></i>추세선 (하루 ${trendInfo.slope >= 0 ? "+" : "−"}${fmt(Math.abs(Math.round(trendInfo.slope)))}건 · 오늘 제외)</span>` : "");
+    const svg = box.querySelector("svg");
+    const showTip = (i) => {
+      const r = rows[i], cx = m.l + step * i + step / 2;
+      const xh = svg.querySelector("#xhair"); xh.setAttribute("x1", cx); xh.setAttribute("x2", cx); xh.setAttribute("visibility", "visible");
+      svg.querySelector("#hoverDots").innerHTML = S.kind === "line" ? S.keys.map(([k, , c]) =>
+        `<circle cx="${cx}" cy="${y(val(r, k))}" r="4" fill="var(${c})" stroke="var(--panel)" stroke-width="2"/>`).join("") : "";
+      const sum = S.keys.reduce((a, [k]) => a + val(r, k), 0);
+      const lines = (S.kind === "line" ? [...S.keys].sort((a, b) => val(r, b[0]) - val(r, a[0])) : S.keys)
+        .map(([k, lab, c]) => `<div><span><i style="background:var(${c})"></i>${esc(lab)}</span><span>${fmt(val(r, k))}</span></div>`).join("");
+      const tip = $("tip");
+      tip.innerHTML = `<b>${r.date}</b>${lines}<div style="border-top:1px solid var(--line);margin-top:4px;padding-top:4px"><span>악플 합계</span><span>${fmt(sum)}</span></div>
+        <div><span>모은 댓글</span><span>${fmt(r.comments)}</span></div>
+        <div><span>악플 비율</span><span>${r.comments ? (sum / r.comments * 100).toFixed(1) : "0"}%</span></div>`;
+      tip.hidden = false;
+      const bb = svg.getBoundingClientRect(), host = $("trendBox").getBoundingClientRect();
+      const px = bb.left - host.left + (cx / W) * bb.width, tw = tip.offsetWidth;
+      tip.style.left = Math.min(host.width - tw - 8, Math.max(8, px + 12 + tw > host.width ? px - tw - 12 : px + 12)) + "px";
+      tip.style.top = (bb.top - host.top + 10) + "px";
+    };
+    const hide = () => { $("tip").hidden = true; const xh = svg.querySelector("#xhair"); if (xh) xh.setAttribute("visibility", "hidden");
+                         const hd = svg.querySelector("#hoverDots"); if (hd) hd.innerHTML = ""; };
+    svg.addEventListener("pointermove", (e) => { const h = e.target.closest(".hit"); h ? showTip(+h.dataset.i) : hide(); });
+    svg.addEventListener("pointerleave", hide);
+    // 표 보기
+    $("trendTable").innerHTML = `<table class="ttable"><thead><tr><th>날짜</th>${S.keys.map(([, lab]) => `<th>${esc(lab)}</th>`).join("")}<th>모은 댓글</th></tr></thead><tbody>` +
+      [...rows].reverse().map((r) => `<tr><td>${r.date}</td>${S.keys.map(([k]) => `<td>${fmt(val(r, k))}</td>`).join("")}<td>${fmt(r.comments)}</td></tr>`).join("") + "</tbody></table>";
+  }
+  $("trendSeg").addEventListener("click", (e) => {
+    const b = e.target.closest("button"); if (!b) return;
+    trendView = b.dataset.view;
+    document.querySelectorAll("#trendSeg button").forEach((x) => x.classList.toggle("on", x === b));
+    drawTrend();
+  });
+  $("trendTableBtn").addEventListener("click", () => {
+    const t = $("trendTable"); t.hidden = !t.hidden;
+    $("chart").hidden = !t.hidden; $("trendTableBtn").textContent = t.hidden ? "표로 보기" : "그래프로 보기";
+  });
+  let rz; window.addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(drawTrend, 150); });
+
+  // ---- 소속사 제보 양식 (themuze.kr/protect) 칸 순서 그대로 ----
+  const copyText = async (t) => {
+    try { await navigator.clipboard.writeText(t); return true; }
+    catch {
+      const ta = document.createElement("textarea"); ta.value = t; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      let ok = false; try { ok = document.execCommand("copy"); } catch {}
+      ta.remove(); return ok;
+    }
+  };
+  function reportFields(it) {
+    const artist = it.artist || "리센느";
+    const date = (it.posted || "").slice(0, 10);
+    const title = `[유튜브] ${artist} 악성 댓글 제보 (${it.category})`;
+    const body = [
+      `유튜브 영상 「${it.video}」(${it.channel})에 ${artist}를 겨냥한 악성 댓글이 있어 제보합니다.`,
+      "",
+      "■ 댓글 내용",
+      it.text,
+      "",
+      ...(it.legal_grade ? [`■ 해당 소지: ${it.legal} (${it.legal_reason}${it.legal_who ? " · 대상 " + it.legal_who : ""})`, ""] : []),
+      `■ 댓글 작성일: ${it.posted}`,
+      `■ 댓글 링크: ${it.link}`,
+      `■ 영상 링크: https://www.youtube.com/watch?v=${it.vid}`,
+    ].join("\n");
+    return { artist, date, title, body };
+  }
+  function openReport(it) {
+    const { artist, date, title, body } = reportFields(it);
+    const rows = [
+      ["아티스트", { pick: artist }],
+      ["신고 유형", { pick: "아티스트 명예훼손" }],
+      ["제목", { copy: title }],
+      ["신고 내용", { copy: body, long: true }],
+      ["게시 플랫폼", { pick: "유튜브" }],
+      ["게시물 URL", { copy: it.link }],
+      ["게시 일자", { copy: date, hint: "달력에서 이 날짜를 고르세요" }],
+      ["게시물 작성자", { author: [it.id] }],
+      ["첨부 자료", { note: "원 댓글 화면 캡처 — 캡처 날짜·댓글 내용·URL·작성자가 함께 보이게 찍어 주세요. 한 장에 안 담기면 여러 장으로." }],
+    ];
+    showForm(rows, it.link, "소속사 제보 양식에 옮기기");
+  }
+  function showForm(rows, firstLink, heading) {
+    $("rtitle").textContent = heading;
+    window._rcopy = [];
+    $("rform").innerHTML = rows.map(([lab, v]) => {
+      const req = lab === "첨부 자료" ? "" : "<i>•</i>";
+      if (v.pick) return `<div class="frow"><div class="lab">${lab}${req}</div><div><div class="val pick">선택: <b>${esc(v.pick)}</b></div>${v.hint2 ? `<div class="msg">${esc(v.hint2)}</div>` : ""}</div><span></span></div>`;
+      if (v.note) return `<div class="frow"><div class="lab">${lab}${req}</div><div class="val note">${esc(v.note)}</div><span></span></div>`;
+      if (v.author) {
+        const k = window._rcopy.push("") - 1;
+        authorJob = { ids: v.author, k };
+        return `<div class="frow"><div class="lab">${lab}${req}</div>
+          <div><div class="val" id="authorVal">작성자 불러오는 중…</div><div class="msg" id="authorMsg" style="margin-top:4px"></div></div>
+          <button class="btn copy" data-k="${k}" id="authorCopy" disabled>복사</button></div>`;
+      }
+      const k = window._rcopy.push(v.copy) - 1;
+      return `<div class="frow"><div class="lab">${lab}${req}</div>
+        <div><div class="val ${v.long ? "long" : ""}">${esc(v.copy)}</div>${v.hint ? `<div class="msg" style="margin-top:4px">${esc(v.hint)}</div>` : ""}</div>
+        <button class="btn copy" data-k="${k}">복사</button></div>`;
+    }).join("");
+    $("rOpenComment").href = firstLink;
+    $("rmodal").hidden = false;
+    if (authorJob) loadAuthors(authorJob);
+  }
+  let authorJob = null;
+  const authorCache = {};
+  async function loadAuthors({ ids, k }) {
+    authorJob = null;
+    const fallback = "원 댓글을 열면 댓글 위에 보이는 닉네임(@로 시작)을 복사해 넣어 주세요.";
+    if (!api) { $("authorVal").textContent = fallback; $("authorVal").className = "val note"; return; }
+    const names = [], gone = [];
+    let failed = "";
+    for (let i = 0; i < ids.length; i++) {
+      if ($("rmodal").hidden) return;
+      if (ids.length > 1) $("authorVal").textContent = `작성자 불러오는 중… (${i + 1}/${ids.length})`;
+      try {
+        const r = authorCache[ids[i]] || (authorCache[ids[i]] = await call(`/api/author?id=${encodeURIComponent(ids[i])}`));
+        if (r.deleted) gone.push(i + 1);
+        else if (r.author && !names.includes(r.author)) names.push(r.author);
+      } catch (err) { failed = err.message === "not found" ? "작성자 조회 기능을 준비 중이에요." : err.message; break; }
+    }
+    if (!$("authorVal")) return;
+    if (failed && !names.length) { $("authorVal").textContent = fallback; $("authorVal").className = "val note"; $("authorMsg").textContent = failed; return; }
+    if (!names.length) {
+      $("authorVal").textContent = "YouTube에서 이미 삭제된 댓글이에요. 신고가 받아들여졌거나 작성자가 지운 거예요.";
+      $("authorVal").className = "val note";
+      $("authorMsg").textContent = "이 댓글은 제보하지 않아도 돼요. 목록에서 🗑 삭제됨을 눌러 알려 주세요.";
+      return;
+    }
+    const txt = names.join(", ");
+    window._rcopy[k] = txt;
+    $("authorVal").textContent = txt;
+    $("authorCopy").disabled = false;
+    const notes = [];
+    if (gone.length) notes.push(`${gone.join(", ")}번 댓글은 이미 삭제돼서 뺐어요.`);
+    if (failed) notes.push("일부는 불러오지 못했어요. 원 댓글에서 확인해 주세요.");
+    if (ids.length > 1 && names.length > 1) notes.push("작성자가 여러 명이라 쉼표로 이어 두었어요.");
+    $("authorMsg").textContent = notes.join(" ");
+  }
+  // 같은 영상의 여러 댓글을 제보 한 건으로 (양식의 URL·작성일 칸은 하나라 영상 링크와 가장 최근 날짜를 씀)
+  function openBundle(items) {
+    items = [...items].sort((a, b) => a.posted.localeCompare(b.posted));
+    const arts = [...new Set(items.map((x) => x.artist || "리센느"))];
+    const artist = arts.length === 1 ? arts[0] : "리센느";
+    const cats = [...new Set(items.map((x) => x.category))];
+    const vurl = `https://www.youtube.com/watch?v=${items[0].vid}`;
+    const last = items[items.length - 1].posted.slice(0, 10);
+    const title = `[유튜브] ${artist} 악성 댓글 ${items.length}건 제보 (${cats.slice(0, 3).join(", ")}${cats.length > 3 ? " 등" : ""})`;
+    const body = [
+      `유튜브 영상 「${items[0].video}」(${items[0].channel})에 ${artist}를 겨냥한 악성 댓글 ${items.length}건이 있어 한꺼번에 제보합니다.`,
+      `■ 영상 링크: ${vurl}`,
+      "",
+      ...items.map((x, i) => [`[${i + 1}] ${x.posted} · ${x.category}${arts.length > 1 ? ` · ${x.artist || "리센느"}` : ""}`,
+                              x.text, `댓글 링크: ${x.link}`, ""].join("\n")),
+    ].join("\n").trim();
+    showForm([
+      ["아티스트", { pick: artist, hint2: arts.length > 1 ? `여러 멤버(${arts.join(", ")})가 섞여 있어 ‘리센느’로 골랐어요.` : "" }],
+      ["신고 유형", { pick: "아티스트 명예훼손" }],
+      ["제목", { copy: title }],
+      ["신고 내용", { copy: body, long: true }],
+      ["게시 플랫폼", { pick: "유튜브" }],
+      ["게시물 URL", { copy: vurl, hint: "칸이 하나라 영상 링크를 넣고, 댓글별 링크는 신고 내용에 들어 있어요." }],
+      ["게시 일자", { copy: last, hint: "여러 건이라 가장 최근 댓글 날짜예요. 달력에서 이 날짜를 고르세요." }],
+      ["게시물 작성자", { author: items.map((x) => x.id) }],
+      ["첨부 자료", { note: `파일 칸이 3개라 ${items.length > 3 ? "댓글 여러 개를 한 장에 담거나 이어 붙인 캡처로" : "댓글마다 한 장씩"} 올려 주세요. 캡처 날짜·댓글 내용·URL·작성자가 보이게 찍어 주세요.` }],
+    ], items[0].link, `영상 하나로 묶어서 제보 · ${items.length}건`);
+  }
+  $("rform").addEventListener("click", async (e) => {
+    const b = e.target.closest(".copy"); if (!b) return;
+    if (await copyText(window._rcopy[+b.dataset.k])) {
+      b.textContent = "복사됨 ✓"; b.classList.add("done");
+      setTimeout(() => { b.textContent = "복사"; b.classList.remove("done"); }, 1600);
+    } else toast("복사하지 못했어요. 칸을 길게 눌러 직접 복사해 주세요.");
+  });
+  const closeReport = () => { $("rmodal").hidden = true; };
+  $("rClose").addEventListener("click", closeReport);
+  $("rmodal").addEventListener("click", (e) => { if (e.target === $("rmodal")) closeReport(); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("rmodal").hidden) closeReport(); });
+  $("list").addEventListener("click", (e) => {
+    if (!e.target.closest("[data-report]")) return;
+    const id = e.target.closest(".item").dataset.id;
+    const it = data.items.find((x) => x.id === id);
+    if (it) openReport(it);
+  });
+
+  // ---- 선택 · 엑셀(CSV) 내보내기 ----
+  $("list").addEventListener("change", (e) => {
+    if (!e.target.classList.contains("pickbox")) return;
+    const id = e.target.closest(".item").dataset.id;
+    e.target.checked ? picked.add(id) : picked.delete(id);
+    render();
+  });
+  $("selAll").addEventListener("click", () => { shown.forEach((it) => picked.add(it.id)); render(); });
+  $("selNone").addEventListener("click", () => { picked.clear(); render(); });
+  $("exportBtn").addEventListener("click", () => {
+    const rows = data.items.filter((it) => picked.has(it.id));
+    // 소속사 제보 양식 칸 순서 그대로 (게시물 작성자는 캡처를 보고 직접 채움)
+    const head = ["번호", "아티스트", "신고 유형", "제목", "신고 내용", "게시 플랫폼", "게시물 URL", "게시 일자",
+                  "게시물 작성자", "댓글 원문", "영상 제목", "법적 유형", "등급", "판단 근거", "피해 대상"];
+    const cell = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
+    const lines = [head.map(cell).join(",")].concat(rows.map((it, i) => {
+      const f = reportFields(it);
+      return [i + 1, f.artist, "아티스트 명예훼손", f.title, f.body, "유튜브", it.link, f.date, "", it.text, it.video,
+              it.legal || "", it.legal_grade || "", it.legal_reason || "", it.legal_who || ""]
+        .map(cell).join(",");
+    }));
+    const blob = new Blob(["\ufeff" + lines.join("\r\n")], { type: "text/csv;charset=utf-8" });
+    const d = new Date(), pad = (n) => String(n).padStart(2, "0");
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = `RESCENE_report_${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}_${pad(d.getHours())}${pad(d.getMinutes())}.csv`;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    toast(`${rows.length}건을 엑셀 파일로 받았어요.`);
+  });
+
+  // ---- 반복 악플 계정 (아이디는 일부만 표시) ----
+  let repAll = false;
+  const repOpen = new Set();
+  function renderRepeat() {
+    const byId = new Map(data.items.map((it) => [it.id, it]));
+    const accs = (data.repeat_accounts || []).map((a) => ({ ...a, items: a.ids.map((i) => byId.get(i)).filter((it) => it && !hidden[it.id]) }))
+      .filter((a) => a.items.length >= ((data.repeat_rule || {}).min || 3));
+    if (!accs.length) { $("repBox").hidden = true; return; }
+    $("repBox").hidden = false;
+    $("repCount").textContent = `${fmt(accs.length)}개`;
+    $("repRule").textContent = `같은 계정이 ‘확실’ 판정 악플을 ${(data.repeat_rule || {}).min || 3}번 이상 단 경우예요. 오판을 막으려고 아이디는 일부만 보여 드리고, 제보 창에서 한 건씩 전체 아이디를 확인할 수 있어요.`;
+    const list = repAll ? accs : accs.slice(0, 5);
+    $("repMore").hidden = accs.length <= 5;
+    $("repMore").textContent = repAll ? "접기" : `전체 ${fmt(accs.length)}개 보기`;
+    $("repList").innerHTML = list.map((a) => {
+      const open = repOpen.has(a.acc);
+      const items = [...a.items].sort((x, y) => y.posted.localeCompare(x.posted));
+      return `<div class="acc" data-acc="${esc(a.acc)}">
+        <div class="acc-h">
+          <span class="h">${esc(a.handle)}</span><span class="cnt">${fmt(items.length)}건</span>
+          <span class="m">${esc(a.cats.join(" · "))} · 최근 ${esc((a.last || "").slice(0, 10))}</span>
+          <span class="sp">
+            <button class="btn" data-acc-act="toggle">${open ? "접기" : `댓글 ${fmt(items.length)}개 보기`}</button>
+            <button class="btn primary" data-acc-act="bundle">📮 이 계정 ${fmt(items.length)}건 묶어서 제보</button>
+          </span>
+        </div>
+        ${open ? `<div class="acc-list">${items.map((it) => `
+          <div class="acc-it" data-id="${esc(it.id)}">
+            <div class="t">${esc(it.text)}</div>
+            <div class="m">${esc(it.posted)} · ${esc(it.category)} · 📺 ${esc(it.video)}</div>
+            <div class="b">
+              <a class="btn" href="${esc(it.link)}" target="_blank" rel="noopener noreferrer">YouTube에서 신고하기 ↗</a>
+              <button class="btn" data-acc-act="report">📮 제보하기</button>
+            </div>
+          </div>`).join("")}</div>` : ""}
+      </div>`;
+    }).join("");
+    window._accs = accs;
+  }
+  // ---- 의심 계정 조회: 계정 색인(해시)에서 찾아봄 ----
+  let accIndex = null;
+  const accKey = async (s) => {
+    const k = s.normalize("NFC").trim().replace(/^@/, "").toLowerCase();
+    const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode("iw|" + k));
+    return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("").slice(0, 16);
+  };
+  function parseAccount(raw) {
+    let s = raw.trim();
+    try { s = decodeURIComponent(s); } catch {}
+    const ch = s.match(/channel\/(UC[\w-]{20,})/); if (ch) return ch[1];
+    const h = s.match(/youtube\.com\/(@[^/?#\s]+)/i); if (h) return h[1];
+    if (/youtube\.com\/(c|user)\//i.test(s)) return null;
+    if (/^UC[\w-]{20,}$/.test(s)) return s;
+    s = s.split(/\s+/)[0];
+    return s ? (s.startsWith("@") ? s : "@" + s) : null;
+  }
+  let lookItems = [], lookAll = false;
+  async function lookup() {
+    const out = $("lookResult");
+    const acc = parseAccount($("lookInput").value);
+    if (acc !== lookup._last) lookAll = false;
+    lookup._last = acc;
+    if (!acc) { out.innerHTML = `<div class="look-res info">@아이디나 youtube.com/channel/UC… 형식으로 넣어 주세요. 댓글 작성자 이름을 누르면 나오는 채널 주소를 복사하면 돼요.</div>`; return; }
+    $("lookBtn").disabled = true;
+    try {
+      if (!accIndex) accIndex = await fetch("accounts.json", { cache: "no-store" }).then((r) => r.json());
+      const i = accIndex.keys[await accKey(acc)];
+      const shown = acc;
+      if (i === undefined) {
+        lookItems = [];
+        out.innerHTML = `<div class="look-res ok">✅ <b>${esc(shown)}</b> · 추적 중인 리센느 영상에서는 이 계정의 악플 기록이 없어요.<br>
+          <span style="font-size:13px">아이디 철자를 다시 확인해 주세요. 이 계정을 본 영상이 아직 수집되지 않았다면, 아래에 그 영상 링크를 넣어 수집을 요청할 수 있어요.</span></div>`;
+        return;
+      }
+      const [n, sure, total, vids, last, cats, ids] = accIndex.accounts[i];
+      const byId = new Map(data.items.map((it) => [it.id, it]));
+      lookItems = ids.map((x) => byId.get(x)).filter((it) => it && !hidden[it.id]).sort((a, b) => b.posted.localeCompare(a.posted));
+      const level = n >= 3 ? "🚨 반복 악플 계정" : "⚠ 악플 기록 있음";
+      out.innerHTML = `<div class="look-res bad"><b>${level}</b> · ${esc(shown)}<br>
+        추적한 리센느 영상 <b>${fmt(vids)}개</b>에서 이 계정 댓글 ${fmt(total)}개 중 <b>악플 ${fmt(n)}개</b>(확실 ${fmt(sure)}) · 유형: ${esc(cats.join(", "))} · 최근 ${esc(last)}
+        <br><span style="font-size:13px">AI 판정이라 오판이 섞여 있을 수 있어요. 아래 원 댓글을 직접 확인한 뒤 신고해 주세요.</span>
+        ${lookItems.length ? `<div style="margin-top:8px"><button class="btn primary" data-look="bundle">📮 이 계정 ${fmt(lookItems.length)}건 묶어서 제보</button></div>
+        <div class="acc-list">${lookItems.slice(0, lookAll ? 1e9 : 3).map((it) => `
+          <div class="acc-it" data-id="${esc(it.id)}">
+            <div class="t">${esc(it.text)}</div>
+            <div class="m">${esc(it.posted)} · ${esc(it.confidence)} · ${esc(it.category)} · 📺 ${esc(it.video)}</div>
+            <div class="b">
+              <a class="btn" href="${esc(it.link)}" target="_blank" rel="noopener noreferrer">YouTube에서 신고하기 ↗</a>
+              <button class="btn" data-look="report">📮 제보하기</button>
+            </div>
+          </div>`).join("")}</div>
+        ${lookItems.length > 3 ? `<button class="btn" data-look="more" style="margin-top:6px">${lookAll ? "접기" : `댓글 ${fmt(lookItems.length)}개 모두 보기`}</button>` : ""}`
+        : `<br><span style="font-size:13px">해당 댓글은 이미 삭제됐거나 목록에서 내려가 지금은 보여 드릴 수 없어요.</span>`}</div>`;
+    } catch { out.innerHTML = `<div class="look-res info">조회하지 못했어요. 잠시 후 다시 시도해 주세요.</div>`; }
+    finally { $("lookBtn").disabled = false; }
+  }
+  $("lookBtn").addEventListener("click", lookup);
+  $("lookInput").addEventListener("keydown", (e) => { if (e.key === "Enter") lookup(); });
+  $("lookResult").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-look]"); if (!b) return;
+    if (b.dataset.look === "more") { lookAll = !lookAll; lookup(); }
+    else if (b.dataset.look === "bundle") openAccountBundle(lookItems);
+    else { const it = lookItems.find((x) => x.id === b.closest(".acc-it").dataset.id); if (it) openReport(it); }
+  });
+
+  $("repMore").addEventListener("click", () => { repAll = !repAll; renderRepeat(); });
+  $("repList").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-acc-act]"); if (!b) return;
+    const accId = b.closest(".acc").dataset.acc;
+    const a = (window._accs || []).find((x) => x.acc === accId); if (!a) return;
+    if (b.dataset.accAct === "toggle") { repOpen.has(accId) ? repOpen.delete(accId) : repOpen.add(accId); renderRepeat(); }
+    else if (b.dataset.accAct === "report") { const it = data.items.find((x) => x.id === b.closest(".acc-it").dataset.id); if (it) openReport(it); }
+    else openAccountBundle(a.items);
+  });
+  // 같은 계정의 여러 댓글을 제보 한 건으로 (영상이 달라도 됨)
+  function openAccountBundle(items) {
+    items = [...items].sort((a, b) => a.posted.localeCompare(b.posted));
+    const arts = [...new Set(items.map((x) => x.artist || "리센느"))];
+    const artist = arts.length === 1 ? arts[0] : "리센느";
+    const cats = [...new Set(items.map((x) => x.category))];
+    const last = items[items.length - 1].posted.slice(0, 10);
+    const title = `[유튜브] 동일 계정의 반복 악성 댓글 ${items.length}건 제보 (${cats.slice(0, 3).join(", ")}${cats.length > 3 ? " 등" : ""})`;
+    const body = [
+      `한 계정이 여러 영상에 걸쳐 ${artist}를 겨냥한 악성 댓글을 ${items.length}번 반복해서 작성해 제보합니다.`,
+      "",
+      ...items.map((x, i) => [`[${i + 1}] ${x.posted} · ${x.category}`, x.text, `영상: ${x.video}`, `댓글 링크: ${x.link}`, ""].join("\n")),
+    ].join("\n").trim();
+    showForm([
+      ["아티스트", { pick: artist, hint2: arts.length > 1 ? `여러 멤버(${arts.join(", ")})를 겨냥해 ‘리센느’로 골랐어요.` : "" }],
+      ["신고 유형", { pick: "아티스트 명예훼손" }],
+      ["제목", { copy: title }],
+      ["신고 내용", { copy: body, long: true }],
+      ["게시 플랫폼", { pick: "유튜브" }],
+      ["게시물 URL", { copy: items[items.length - 1].link, hint: "칸이 하나라 가장 최근 댓글 링크를 넣고, 나머지 링크는 신고 내용에 들어 있어요." }],
+      ["게시 일자", { copy: last, hint: "가장 최근 댓글 날짜예요. 달력에서 이 날짜를 고르세요." }],
+      ["게시물 작성자", { author: items.map((x) => x.id) }],
+      ["첨부 자료", { note: "파일 칸이 3개라 댓글 여러 개를 이어 붙인 캡처로 올려 주세요. 같은 계정이라는 게 보이도록 아이디가 함께 나오게 찍어 주세요." }],
+    ], items[items.length - 1].link, `같은 계정 묶어서 제보 · ${items.length}건`);
+  }
+
+  // ---- 의심 영상 ----
+  let vAll = false;
+  function renderVideos() {
+    const all = data.videos_flagged || [];
+    const vs = vAll ? all : all.slice(0, 5);
+    $("vmore").hidden = all.length <= 5;
+    $("vmore").textContent = vAll ? "접기" : `전체 ${all.length}개 보기`;
+    if (!vs.length) return;
+    $("vbox").hidden = false;
+    $("vcount").textContent = `${all.length}개`;
+    const rule = data.flag_rule || { ratio: 0.05, min: 3 };
+    $("vrule").textContent = `모은 댓글 중 악플(확실+의심)이 ${Math.round(rule.ratio * 100)}% 이상이고 ${rule.min}개 이상인 영상이에요. 최근 분석 순.`;
+    $("vlist").innerHTML = vs.map((v) => `
+      <div class="vrow ${vidFilter === v.video_id ? "on" : ""}" data-vid="${esc(v.video_id)}">
+        <div>
+          <div class="t" title="${esc(v.title)}">${v.submitted ? "🙋 " : ""}${esc(v.title)}</div>
+          <div class="m">${esc(v.channel)} · 악플 ${fmt(v.toxic)} / 댓글 ${fmt(v.total)} · <span class="ratio">${(v.ratio * 100).toFixed(1)}%</span> · ${esc(v.last)} 분석</div>
+        </div>
+        <div class="acts">
+          <button class="btn" data-act="filter">악플 보기</button>
+          <a class="btn" href="${esc(v.link)}" target="_blank" rel="noopener noreferrer">영상 ↗</a>
+        </div>
+      </div>`).join("");
+  }
+  $("vlist").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-act=filter]"); if (!b) return;
+    const vid = b.closest(".vrow").dataset.vid;
+    vidFilter = vidFilter === vid ? "" : vid;
+    renderVideos(); render();
+    if (vidFilter) window.scrollTo({ top: $("count").offsetTop - 140, behavior: "smooth" });
+  });
+  $("vmore").addEventListener("click", () => { vAll = !vAll; renderVideos(); });
+  $("vidChip").addEventListener("click", () => { vidFilter = ""; renderVideos(); render(); });
+
+  // ---- 링크로 수집 요청 ----
+  $("submitBtn").addEventListener("click", async () => {
+    const url = $("submitUrl").value.trim();
+    if (!url) return;
+    $("submitBtn").disabled = true;
+    try {
+      const r = await call("/api/submit", { url });
+      $("submitMsg").textContent = r.already
+        ? "이미 최근에 요청된 영상이에요. 곧 목록에 반영돼요."
+        : "접수됐어요! 약 5~10분 뒤 새로고침하면 목록에 반영돼요. 리센느와 관련 없는 영상은 자동으로 제외돼요.";
+      $("submitUrl").value = "";
+    } catch (err) { $("submitMsg").textContent = err.message; }
+    $("submitBtn").disabled = false;
+  });
+  $("submitUrl").addEventListener("keydown", (e) => { if (e.key === "Enter") $("submitBtn").click(); });
+
+  $("shareBtn").addEventListener("click", () => {
+    const all = share && share.ids.every(shareDone);
+    if (!share || all) pickShare(); else shareOn = true;
+    if (!share.ids.length) { shareOn = false; toast("지금은 나눠 줄 악플이 없어요. 모두 처리됐어요 🎉"); }
+    render(); window.scrollTo({ top: $("list").offsetTop - 120, behavior: "smooth" });
+  });
+  $("shareChip").addEventListener("click", () => { shareOn = false; render(); });
+
+  $("raid").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-vid]"); if (!b) return;
+    vidFilter = b.dataset.vid; shareOn = false; confMode = "";
+    document.querySelectorAll("#confSeg button").forEach((x) => x.classList.toggle("on", x.dataset.conf === ""));
+    renderVideos(); render(); window.scrollTo({ top: $("list").offsetTop - 120, behavior: "smooth" });
+  });
+
+  // ---- 📸 스크린샷 요청 (운영자) ----
+  let shots = local.get("shots", []).filter((x) => Date.now() - x.at < 7 * 864e5);
+  let shotTimer = null;
+  async function requestShots(ids) {
+    ids = ids.slice(0, 40);
+    try {
+      const r = await call("/api/admin/shot", { password: adminPw, ids });
+      shots.unshift({ rid: r.rid, count: r.count, at: Date.now(), status: "queued" });
+      shots = shots.slice(0, 20); local.set("shots", shots);
+      toast(`📸 ${r.count}개 스크린샷을 요청했어요. 1~3분 뒤 운영자 상자에서 받을 수 있어요.`);
+      renderShots(); pollShots();
+    } catch (e) { toast(e.message); }
+  }
+  async function pollShots() {
+    clearTimeout(shotTimer);
+    const open = shots.filter((x) => x.status !== "done");
+    if (!adminPw || !open.length) return;
+    for (const x of open) {
+      try {
+        const r = await call("/api/admin/shot-status", { password: adminPw, rid: x.rid });
+        Object.assign(x, { status: r.status, conclusion: r.conclusion, run_url: r.run_url, has: !!r.url });
+      } catch {}
+    }
+    local.set("shots", shots); renderShots();
+    if (shots.some((x) => x.status !== "done")) shotTimer = setTimeout(pollShots, 15000);
+  }
+  function renderShots() {
+    $("shotBox").hidden = !adminPw;
+    const t = (ms) => new Date(ms + 9 * 3600e3).toISOString().slice(5, 16).replace("T", " ");
+    $("shotList").innerHTML = shots.length ? shots.map((x) => `
+      <div class="imp-it" data-rid="${esc(x.rid)}">
+        <div class="m">${t(x.at)} 요청 · ${fmt(x.count)}개</div>
+        ${x.status !== "done" ? `⏳ 캡처 중이에요… (${x.status === "queued" ? "대기" : "진행"})`
+          : x.has ? `<button class="btn primary" data-shot="get">📥 스크린샷 받기 (zip)</button> <span class="m">압축 안 _result.json에 실패한 댓글과 이유가 있어요.</span>`
+          : `⚠ 결과 파일이 없어요. ${x.run_url ? `<a href="${esc(x.run_url)}" target="_blank" rel="noopener">실행 기록 보기 ↗</a>` : ""}`}
+      </div>`).join("") : `<div class="m" style="color:var(--muted);font-size:13px">아직 요청이 없어요.</div>`;
+  }
+  $("shotList").addEventListener("click", async (e) => {
+    const b = e.target.closest("[data-shot]"); if (!b) return;
+    const rid = b.closest("[data-rid]").dataset.rid;
+    b.disabled = true;
+    try {   // 다운로드 주소는 1분 남짓만 유효해서 누를 때마다 새로 받음
+      const r = await call("/api/admin/shot-status", { password: adminPw, rid });
+      if (r.url) window.location.href = r.url; else toast("파일이 만료됐거나 없어요.");
+    } catch (err) { toast(err.message); } finally { b.disabled = false; }
+  });
+  $("shotSel").addEventListener("click", () => requestShots([...picked]));
+
+
+
+  // ---- 확실만 / 확실+의심 ----
+  $("confSeg").addEventListener("click", (e) => {
+    const b = e.target.closest("button"); if (!b) return;
+    confMode = b.dataset.conf;
+    document.querySelectorAll("#confSeg button").forEach((x) => x.classList.toggle("on", x === b));
+    shareOn = false; render();
+  });
+
+  // ---- 왼쪽: 영상별 묶음 ----
+  function renderSide(pool) {
+    const groups = new Map();
+    for (const it of pool) {
+      const g = groups.get(it.vid) || { vid: it.vid, title: it.video, channel: it.channel, n: 0 };
+      g.n++; groups.set(it.vid, g);
+    }
+    const list = [...groups.values()].sort((a, b) => b.n - a.n || a.title.localeCompare(b.title));
+    $("vside").innerHTML = `<h3>영상별로 보기 · ${fmt(list.length)}개</h3>
+      <button class="vg ${!vidFilter ? "on" : ""}" data-vid=""><span class="t">전체 영상</span><span class="n">${fmt(pool.length)}</span></button>` +
+      list.map((g) => `<button class="vg ${vidFilter === g.vid ? "on" : ""}" data-vid="${esc(g.vid)}" title="${esc(g.title)}">
+        <span><span class="t">${esc(g.title)}</span><span class="c">${esc(g.channel)}</span></span>
+        <span class="n">${fmt(g.n)}</span></button>`).join("");
+  }
+  $("vside").addEventListener("click", (e) => {
+    const b = e.target.closest(".vg"); if (!b) return;
+    vidFilter = b.dataset.vid; renderVideos(); render();
+    if (window.innerWidth <= 760) window.scrollTo({ top: $("list").offsetTop - 60, behavior: "smooth" });
+  });
+
+  // ---- 선택한 영상 머리말 + 묶어서 제보 ----
+  function renderHead(items) {
+    if (!vidFilter || !items.length) { $("vhead").hidden = true; return; }
+    const it0 = items[0];
+    const sel = items.filter((x) => picked.has(x.id));
+    $("vhead").hidden = false;
+    $("vhead").innerHTML = `<h3>${esc(it0.video)}</h3>
+      <div class="m">${esc(it0.channel)} · 지금 보이는 악플 ${fmt(items.length)}건</div>
+      <div class="acts">
+        <button class="btn primary" data-bundle="all">📮 이 영상 ${fmt(items.length)}건 묶어서 제보하기</button>
+        ${sel.length ? `<button class="btn" data-bundle="sel">✅ 체크한 ${fmt(sel.length)}건만 묶어서 제보하기</button>` : ""}
+        <a class="btn" href="https://www.youtube.com/watch?v=${esc(it0.vid)}" target="_blank" rel="noopener noreferrer">영상 열기 ↗</a>
+      </div>`;
+  }
+  $("vhead").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-bundle]"); if (!b) return;
+    const items = shown.filter((x) => b.dataset.bundle === "all" || picked.has(x.id));
+    if (items.length) openBundle(items);
+  });
+
+  ["q", "sev", "kind", "cat", "sort", "hideDone", "onlyPending"].forEach((id) => $(id).addEventListener("input", render));
+
+  fetch("data.json", { cache: "no-store" })
+    .then((r) => r.json())
+    .then(async (d) => {
+      data = d;
+      api = (d.api || "").replace(/\/$/, "");
+      if (!api) { $("reportedTab").hidden = true; $("reactHelp").hidden = true; $("hideDone").parentElement.hidden = true; $("onlyPending").parentElement.hidden = true; }
+      else { $("admin").hidden = false; $("submitBox").hidden = false; }
+      renderVideos();
+      renderRepeat();
+      if ((d.trend || []).length) { $("trendBox").hidden = false; drawTrend(); }
+      const st = d.status || {};
+      const lagH = st.updated_iso ? (Date.now() - Date.parse(st.updated_iso)) / 36e5 : 0;
+      $("updated").innerHTML = `${esc(d.since)} 이후 업로드된 영상 기준 · 마지막 갱신 ${esc(d.updated_at)} (KST)` +
+        (lagH > (st.stale_hours || 13) ? ` <span class="stale">⚠ ${Math.floor(lagH)}시간째 업데이트가 멈춰 있어요</span>` : "");
+      if (d.weekly) $("hlinks").innerHTML = `<a href="weekly.html" target="_blank" rel="noopener">📄 주간 리포트 (${esc(d.weekly.slice(5).replace("-", "/"))} 주)</a>`;
+      const raids = d.raids || [];
+      if (raids.length) {
+        const r = raids[0];
+        $("raid").hidden = false;
+        $("raid").innerHTML = `<span>🚨 <b>집중 공격 감지</b> · 「${esc(r.title)}」 최근 ${r.hours}시간 댓글 ${fmt(r.total)}개 중 악플 <b>${fmt(r.toxic)}개 (${Math.round(r.ratio * 100)}%)</b>` +
+          (raids.length > 1 ? ` · 외 ${raids.length - 1}개 영상` : "") + `</span><button class="btn primary" data-vid="${esc(r.video_id)}">이 영상 악플 보기</button>`;
+      }
+      const im = d.impact;
+      if (im && im.rep) {
+        const pct = (a, b) => Math.round((a / Math.max(1, b)) * 100);
+        $("impact").hidden = false;
+        $("impact").innerHTML = `🚨 <b>신고 성과</b> · 팬들이 <b>신고함</b>을 누른 악플 <b class="big">${fmt(im.rep)}건</b> 중 ` +
+          `<b class="big">${fmt(im.rep_del)}건 (${pct(im.rep_del, im.rep)}%)</b>이 YouTube에서 사라졌어요. ` +
+          `신고가 안 눌린 악플의 삭제율은 ${pct(im.other_del, im.other)}%예요. <span style="color:var(--muted)">YouTube 처리에는 며칠 걸릴 수 있어요.</span>` +
+          (im.week_rep ? ` <span style="color:var(--muted)">· 최근 7일에 찾은 악플: 신고 ${fmt(im.week_rep)} → 삭제 ${fmt(im.week_del)}</span>` : "");
+      }
+      $("stats").innerHTML = [
+        [fmt(d.items.length), "찾은 악플 (확실+의심)"],
+        [fmt(d.items.filter((i) => i.kind === "돌려까기").length), "돌려까기"],
+        [fmt(d.items.filter((i) => i.deleted).length), "삭제 확인"],
+        [fmt(d.comments_checked), "검토한 댓글"],
+      ].map(([b, s]) => `<div class="stat"><b>${b}</b><span>${s}</span></div>`).join("");
+      const themes = (d.themes_7d && d.themes_7d.length ? d.themes_7d : d.themes_all) || [];
+      if (themes.length) {
+        const max = Math.max(...themes.map((t) => t.count));
+        $("themes").hidden = false;
+        $("themeList").innerHTML = themes.map((t) => `
+          <button class="theme" data-theme="${esc(t.theme)}">
+            <span>${esc(t.theme)}</span>
+            <span class="bar" style="width:${Math.max(4, (t.count / max) * 100)}%"></span>
+            <span class="n">${fmt(t.count)}건</span>
+          </button>`).join("");
+        $("themeList").addEventListener("click", (e) => {
+          const b = e.target.closest(".theme"); if (!b) return;
+          theme = theme === b.dataset.theme ? "" : b.dataset.theme;
+          document.querySelectorAll(".theme").forEach((x) => x.classList.toggle("on", x.dataset.theme === theme));
+          render();
+        });
+      }
+      [...new Set(d.items.map((i) => i.category))].sort().forEach((c) =>
+        $("cat").insertAdjacentHTML("beforeend", `<option>${esc(c)}</option>`));
+      await loadState();
+      renderRepeat();
+      render();
+    })
+    .catch(() => { $("updated").textContent = "데이터를 불러오지 못했어요. 잠시 후 다시 시도해 주세요."; });
+})();
+</script>
+</body>
+</html>
